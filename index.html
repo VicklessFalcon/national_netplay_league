@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NNL League Recap · Seasons 4–10</title>
+<meta name="claude:search" content="A league recap for the NNL, a Mario Superstar Baseball netplay league, covering seasons 4 to 10. Scroll through standings, run value, clutch plays, plate approach, star swings, pitching, characters, rivalries and fielding, then pick a player for a report card with league ranks. Styled in the league's blue and yellow with its crest, like a sports almanac with tables and bar charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap">
+<link rel="icon" href="img/nnl-flag.png">
+<style>
+/* VOICE: a league almanac, matter-of-fact, numbers first.
+   IDEA: the NNL's own season-end program: Toy Field blue and yellow, the league crest up top.
+   PICTURE: blue crest band with the primary logo; standings and leaders below; each chapter leads with its finding.
+   COLOUR and TYPE: NNL brand guide: #00B3FF blue, #F8F404 yellow, cream ground, black ink; Lalezar headings, system body.
+   LAYOUT: one 960px column of chapters, cards for charts and tables, player report at the end. */
+:root{color-scheme:light dark;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--cond:"Lalezar","Arial Black",sans-serif;
+  --blue:#00B3FF;--yel:#F8F404;
+  --fg:light-dark(#111111,#eef3f6);--mut:light-dark(#5f5a4e,#9fb3c0);--panel:light-dark(#ffffff,#122431);--bg:light-dark(#fff8e7,#0b1823);
+  --line:light-dark(#e8dfc6,#233847);--grid:light-dark(#efe8d4,#1d3040);--ok:light-dark(#1f8a4c,#4ade80);--bad:light-dark(#c2410c,#fb923c);
+  --c0:#00B3FF;--c1:#e8743b;--c2:#19a979;--c3:#c9a227;--r:10px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans);padding:0 16px 56px;overflow-x:clip}
+nav{max-width:960px;margin:0 auto;padding:10px 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13.5px;border-bottom:1px solid var(--line)}
+nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--fg)}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+.rw{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+.hero{margin:0 calc(50% - 50vw);padding:28px max(16px,calc(50vw - 480px)) 26px;background:var(--blue);border-bottom:8px solid var(--yel);box-shadow:0 2px 0 #111;color:#111;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center}
+.hero img{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.hero .kick{color:#111;opacity:.8}.hero .lede{color:#111}.hero .lede b{color:#111}
+@media(max-width:640px){.hero{grid-template-columns:1fr;gap:14px}.hero img{max-width:220px}}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--cond);font-size:20px;color:var(--fg);text-decoration:none;margin-right:6px}.brand img{height:30px;width:auto}
+.kick{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0}
+h1{font-family:var(--cond);font-weight:400;font-size:clamp(36px,7vw,60px);line-height:1.05;margin:6px 0 12px;text-wrap:balance}
+.lede{font-size:19px;line-height:1.45;color:var(--mut);margin:0;max-width:40em}
+.lede b,.p b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+section{display:flex;flex-direction:column;gap:12px}
+.num{align-self:flex-start;font-size:12px;font-weight:700;color:#111;background:var(--yel);border:2px solid #111;border-radius:4px;padding:2px 8px;letter-spacing:.08em;text-transform:uppercase;margin:0}
+h2{font-family:var(--cond);font-weight:400;font-size:31px;margin:0;line-height:1.15;padding-top:4px;text-wrap:balance}
+.p{margin:0;line-height:1.6;max-width:46em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.sub{font-size:14.5px;font-weight:600;margin:0 0 8px}
+.note{margin:8px 0 0;font-size:12.5px;color:var(--mut);line-height:1.45}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+.tv{display:block;font-family:var(--cond);font-weight:400;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.15}
+.tl{display:block;font-size:12.5px;color:var(--mut);margin-top:4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th{text-align:right;font-weight:600;color:var(--mut);font-size:12px;padding:6px;border-bottom:1px solid var(--line);vertical-align:bottom;line-height:1.25;cursor:pointer;user-select:none}
+th[aria-sort]::after{content:" ▾";font-size:10px}th[aria-sort=ascending]::after{content:" ▴"}
+td{text-align:right;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.t,th.t{text-align:left;white-space:normal}
+tr.dim td{color:var(--mut)}
+svg.tro{width:14px;height:14px;fill:var(--yel);stroke:#111;stroke-width:1;vertical-align:-1px;margin-left:4px}.aw{white-space:nowrap}.awl{font-size:11px;color:var(--mut);margin-left:3px}
+td.up,span.up{color:var(--ok);font-weight:600}td.dn{color:var(--bad);font-weight:600}
+.g{border-left:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.seg button{font:inherit;font-size:13px;min-height:34px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#111;border-color:#111;font-weight:700}
+button:focus-visible,select:focus-visible{outline:2px solid var(--c0);outline-offset:2px}
+.bars{display:flex;flex-direction:column;gap:3px}
+.br{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr) 62px;align-items:center;gap:8px;font-size:13px}
+.br .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .tr{position:relative;height:16px}
+.br .ax{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--mut);opacity:.5}
+.br .fl{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.stk{display:flex;height:16px;gap:2px}.stk i{display:block;height:100%}
+.stk i:first-child{border-radius:3px 0 0 3px}.stk i:last-child{border-radius:0 3px 3px 0}
+.hm td,.hm th{text-align:center;font-size:12px;padding:5px 3px}
+.hm th{font-size:11px;white-space:normal;line-height:1.15;cursor:default}
+.hm td:first-child,.hm th:first-child{text-align:left}
+.tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.15);border-radius:6px;padding:6px 8px;font-size:12.5px;z-index:9;display:none;white-space:nowrap}
+.pick{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.pick label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);color:var(--fg);min-width:220px}
+.pname{font-family:var(--cond);font-weight:400;font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.cats h3{font-family:var(--cond);font-weight:400;font-size:22px;margin:0 0 6px}
+.mr{display:grid;grid-template-columns:minmax(110px,1.5fr) 66px minmax(60px,1.4fr) 58px;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.mr:last-child{border-bottom:0}
+.mr .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.mr .trk{position:relative;height:9px;border-radius:5px;background:var(--grid)}
+.mr .fl{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.mr .rk{text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}
+.best{margin:0;padding-left:1.2em;line-height:1.6}
+.foot{font-size:12.5px;color:var(--mut);line-height:1.6}.foot summary{color:var(--fg);cursor:pointer}.foot ul{padding-left:1.2em}
+@media(max-width:600px){table{font-size:12.5px}.br{grid-template-columns:84px minmax(0,1fr) 54px}h2{font-size:26px}.lede{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.fl,.stk i{transition:width .3s}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><a class="brand" href="#top"><img src="img/nnl-flag.png" alt="">NNL</a><a href="#standings">Standings</a><a href="#value">Run value</a><a href="#clutch">Clutch</a><a href="#approach">Approach</a><a href="#stars">Star swings</a><a href="#pitching">Pitching</a><a href="#chars">Characters</a><a href="#greatest">Greatest seasons</a><a href="#stadiums">Stadiums</a><a href="#rivals">Rivalries</a><a href="#field">Fielding</a><a href="#eras">By season</a><a href="#training">Training</a><a href="#report">Player reports</a></nav>
+<div class="rw">
+
+<header class="hero" id="top">
+  <img src="img/nnl-logo.png" alt="National Netplay League logo">
+  <div>
+  <p class="kick">League recap · Seasons 4–10 · August 2023 to December 2026</p>
+  <h1>National Netplay League</h1>
+  <p class="lede"><b id="h-games">974</b> official NNL games across seven seasons and the S7 playoffs, every character superstarred. Cezarito and Flatbread have been the class of the league: Cezarito has won the last three titles, Flatbread won two of the first three, and Season 10 is still being played.</p>
+  </div>
+</header>
+
+<section id="standings">
+  <p class="num">01 · The standings</p>
+  <h2>Cezarito has won three straight titles and has the best record in NNL history, 103–29</h2>
+  <p class="p">Each season counts its official games. Only Season 7 has a separate playoff mode; in the other seasons the playoffs were played in the regular mode, so the final here is the last series of each season. VicklessFalcon has reached three finals, losing to Flatbread in S4 and Cezarito in S8 and S9. Toastyy won S5 in their only NNL season. Training games are kept out of every section except their own.</p>
+  <div class="card">
+    <div class="seg" id="seasonSeg" role="group" aria-label="Season"></div>
+    <p class="sub" id="seasonSub"></p>
+    <div class="scroll"><table id="seasonTable"></table></div>
+  </div>
+  <div class="tiles" id="champTiles"></div>
+  <div class="card"><p class="sub">All-time win %, players with 30+ games</p><div class="bars" id="wpctBars"></div></div>
+  <div class="card scroll"><p class="sub">All-time lines</p><table id="coreTable"></table><p class="note">OPS+ compares each hitter with the NNL itself: 100 is league average. Players under 30 games are shown in gray.</p></div>
+</section>
+
+<section id="value">
+  <p class="num">02 · Run value</p>
+  <h2>Cezarito is the league's best hitter (144 wRC+), and VicklessFalcon has saved the most runs on the mound</h2>
+  <p class="p">wOBA weighs each way of reaching base by how many runs it is worth in NNL games, measured from every base-out situation in the league's play-by-play. Here a home run is worth <b id="w-hr"></b> and a single <b id="w-1b"></b>. wRC+ turns that into a 100-is-average scale. RE24 adds up how much each plate appearance changed the expected runs in the inning, for the batter and against the pitcher. VicklessFalcon's +230 runs is the best pitching mark in the league, and the league's lowest ERA backs it up. Cezarito's +318 at the plate is the best batting mark.</p>
+  <div class="two">
+    <div class="card"><p class="sub">wRC+ (100 = league average)</p><div class="bars" id="wrcBars"></div></div>
+    <div class="card"><p class="sub">Runs saved pitching (RE24)</p><div class="bars" id="re24pBars"></div></div>
+  </div>
+  <div class="card"><p class="sub">Runs added batting (RE24)</p><div class="bars" id="re24bBars"></div><p class="note">RE24 comes from complete play-by-play logs (<span id="compN"></span> of the games), so totals scale with games logged.</p></div>
+</section>
+
+<section id="clutch">
+  <p class="num">03 · Clutch</p>
+  <h2>Flatbread leads in win probability added; VicklessFalcon has the most walk-offs</h2>
+  <p class="p">Win probability added (WPA) credits every plate appearance with how much it moved the chance of winning, as a batter and as a pitcher. A total of +10 means plays worth about ten extra wins. Most of Flatbread's comes from the mound (+18.5); Cezarito's splits evenly between batting and pitching.</p>
+  <div class="card"><p class="sub">Total WPA, batting + pitching</p><div class="bars" id="wpaBars"></div></div>
+  <div class="tiles" id="clutchTiles"></div>
+  <div class="card scroll"><p class="sub">Biggest plays</p><table id="playsTable"></table></div>
+  <div class="two">
+    <div class="card scroll"><p class="sub">Biggest comebacks</p><table id="cbTable"></table></div>
+    <div class="card scroll"><p class="sub">Most exciting games</p><table id="exTable"></table><p class="note">Excitement adds up every swing in win probability, play by play. An average NNL game scores <span id="avgEx"></span>.</p></div>
+  </div>
+  <div class="card scroll"><p class="sub">Run value and clutch, players with 30+ games</p><table id="rvTable"></table><p class="note">Late and close: the final scheduled inning or later, batting team within a run either way.</p></div>
+</section>
+
+<section id="approach">
+  <p class="num">04 · Plate approach and contact</p>
+  <h2>The league chases 58% of pitches out of the zone. Cezarito chases the fewest and makes the most contact on strikes</h2>
+  <p class="p">With every character superstarred, pitchers live off the plate: nearly nine in ten pitches are curves. Cezarito (48%) and ChillinChikns are the only regulars who lay off more than half of them, and Cezarito also makes contact on the most strikes he swings at. Nuche17 has the highest perfect-contact rate.</p>
+  <div class="card scroll"><p class="sub">Approach and contact, players with 30+ games</p><table id="apTable"></table><p class="note">Pitch-level numbers use games with complete pitch logs. Contact percentages are shares of all batted balls.</p></div>
+  <div class="card scroll"><p class="sub">League by count</p><table id="countTable"></table></div>
+</section>
+
+<section id="stars">
+  <p class="num">05 · Star swings</p>
+  <h2>About a third of star swings become hits. Star swings went from 29% of all swings in S4 to 16% in S10</h2>
+  <p class="p">Players have steadily stopped burning stars: the share of swings that are star swings has nearly halved since season 4, and the ones that are left land more often (39% hits in S10, up from 30%). Cezarito and ChillinChikns turn the most star swings into hits; hellzhero, Flatbread, Super63 and DrWinkly swing star the most.</p>
+  <div class="card scroll"><p class="sub">Star swings, players with 30+ games</p><table id="starTable"></table><p class="note">Hit rate counts hits per star swing in the pitch log. Missed = swung and missed. Burned per game = missed star swings per game.</p></div>
+</section>
+
+<section id="pitching">
+  <p class="num">06 · Pitching</p>
+  <h2>Almost everything is a curve. ChillinChikns and Flatbread get the most called strikes and whiffs</h2>
+  <p class="p">CSW is called strikes plus whiffs as a share of all pitches. Flatbread pairs the second-best CSW with the second-lowest ERA; VicklessFalcon has the lowest ERA (5.27) and WHIP while getting fewer chases than almost anyone, which points to the defense behind them: they also lead the league in outs above expected.</p>
+  <div class="card scroll"><p class="sub">Pitching, players with 30+ games</p><table id="pitTable"></table></div>
+  <div class="card"><p class="sub">Pitch mix</p><p class="legend" id="mixLegend"></p><div class="bars" id="mixBars"></div></div>
+</section>
+
+<section id="chars">
+  <p class="num">07 · Characters</p>
+  <h2>Bowser hits best of anyone (214 OPS+), with King Boo close behind. DK and Petey lead in home runs and RBIs</h2>
+  <p class="p">Batting lines for every character across all official games, with OPS+ against the NNL average (100). Bowser means the default left-handed Bowser; Bowser R, who must bat right-handed under league rules, is listed as his own character and hits far worse (98 OPS+). King Boo, Pianta (red), Magikoopa (red) and the Bros are the other most dangerous bats per plate appearance; DK (313 home runs, 634 RBIs) and Petey have the biggest totals. Birdo and Mario are the go-to captains. ERA and pitching K % show for characters with 50+ innings. Green and orange mark rates well above or below the typical character (three quarters of a standard deviation or more).</p>
+  <div class="card scroll"><p class="sub">Character batting and pitching</p><table id="charTable"></table></div>
+  <div class="card scroll"><p class="sub">Each player's most-used captains</p><table id="capTable"></table></div>
+</section>
+
+<section id="greatest">
+  <p class="num">08 · Greatest seasons</p>
+  <h2>Nuche17's Bowser in Season 8 is the best hitting season in NNL history; Flatbread's Toadsworth in Season 6 is the best on the mound</h2>
+  <p class="p">Every player's character is its own season line, with Bowser R (right-handed) separate from Bowser. When a player rosters the same character twice, the one batting first in the game is Character-1 and the second Character-2, the league's own convention. Hitting seasons rank by runs above average (wRAA: wOBA against that season's league, times plate appearances), so a great rate over a full season beats a hot streak. Pitching seasons rank by runs saved against the season's league-average runs allowed per nine innings. Qualifying: 2.5 plate appearances or 1 inning per game the player played that season. Playoff games count toward their season.</p>
+  <div class="card scroll"><p class="sub">Award winners</p><table id="awTable"></table><p class="note">Official league awards where they exist. Where the league has no winner on record (S4–S6 MVP and Bootani, S4 Cy Young), the award goes to the data's pick: the top hitting season by runs above average, the top pitching season by runs saved, and the top two-way season. Season 10 is still being played. Stat lines include playoff games, so they can differ slightly from the official ones.</p></div>
+  <div class="card scroll"><p class="sub">Top 25 hitting seasons</p><p class="note" style="margin:0 0 8px">The trophy marks an MVP, Cy Young or Bootani winner.</p><table id="bestHit"></table></div>
+  <div class="card scroll"><p class="sub">Top 25 pitching seasons</p><table id="bestPit"></table></div>
+  <div class="card scroll"><p class="sub">Top 25 two-way seasons (Shohei Bootani)</p><table id="bestTwo"></table><p class="note">Two-way: a qualified hitter who also threw at least half an inning per game and was above average at both, ranked by batting runs above average plus pitching runs saved. Seasons already in the top 25 hitting or pitching lists are left out.</p></div>
+</section>
+
+<section id="stadiums">
+  <p class="num">09 · The stadiums of NNL</p>
+  <h2>DK Jungle is the best place to hit, with 17% more runs than average. Bowser Castle and Peach Garden cut home runs in half</h2>
+  <p class="p">Every official game by stadium, both teams combined. Run and home run factors compare each park with the league (100 = average). DK Jungle (gharials on) and Wario Palace are the launching pads. Bowser Castle gives up plenty of hits (.428 AVG, the highest) but few home runs. Peach Garden, played with all noteblocks, is the toughest place to score. Toy Field hasn't hosted an official NNL game.</p>
+  <div class="card scroll"><p class="sub">Hitting and pitching by stadium</p><table id="stTable"></table><p class="note">Hit and home run rates on contact and star hit rate come from complete pitch logs. Green and orange mark parks well above or below the others for hitters.</p></div>
+  <div class="card scroll"><p class="sub">Best characters at each stadium</p><table id="stBest"></table><p class="note">Hitters: OPS, 60+ plate appearances there. Pitchers: ERA, 30+ innings there.</p></div>
+  <div class="two">
+    <div class="card scroll"><p class="sub">Where each player hosts (30+ game players)</p><table id="stFav"></table></div>
+    <div class="card scroll"><p class="sub">Share of games at each stadium, by season</p><table id="stSeason"></table></div>
+  </div>
+</section>
+
+<section id="rivals">
+  <p class="num">10 · Rivalries</p>
+  <h2>Every head-to-head record among the regulars</h2>
+  <p class="p">Read across: the row player's record against the column player. Blue is a winning record, orange a losing one; hover for runs.</p>
+  <div class="card scroll"><table class="hm" id="h2h"></table></div>
+</section>
+
+<section id="field">
+  <p class="num">11 · Fielding</p>
+  <h2>VicklessFalcon and Flatbread turn the most balls in play into outs</h2>
+  <p class="p">Outs above expected compares each ball in play with how often a ball with the same flight (landing spot, hang time, height, power, angles) is caught or thrown out across the league. Credit goes to the fielding player.</p>
+  <div class="two">
+    <div class="card"><p class="sub">Outs above expected per 100 balls in play</p><div class="bars" id="oaaBars"></div></div>
+    <div class="card scroll"><p class="sub">Fielding and baserunning</p><table id="fldTable"></table></div>
+  </div>
+</section>
+
+<section id="eras">
+  <p class="num">12 · By season</p>
+  <h2>Scoring has held steady near six runs a team, while strikeouts crept up</h2>
+  <div class="card scroll"><table id="eraTable"></table></div>
+</section>
+
+<section id="training">
+  <p class="num">13 · Training</p>
+  <h2>Cezarito plays the most training games, 46–14, and wins them at the same rate as official games</h2>
+  <p class="p">Each season since S5 has had an NNL training mode for friendlies outside the schedule. These games count nowhere else on this page. Training volume barely tracks official results: across player-seasons, more training games went with a slightly better official win % (correlation <b id="trR"></b>), far too weak to say training made the difference.</p>
+  <div class="card"><p class="sub">Training games by season</p><div class="bars" id="trBars"></div></div>
+  <div class="card scroll"><p class="sub">Training records, all seasons</p><table id="trTable"></table></div>
+</section>
+
+<section id="report">
+  <p class="num">14 · Player reports</p>
+  <div class="pick">
+    <div><p class="pname" id="pName"></p><p class="note" id="pSub"></p></div>
+    <div><label for="pSel">Player</label><select id="pSel"></select></div>
+  </div>
+  <div class="tiles" id="pTiles"></div>
+  <div class="two">
+    <div class="card"><h3 class="sub">Best in the league at</h3><ol class="best" id="pBest"></ol></div>
+    <div class="card"><h3 class="sub">Room to grow</h3><ol class="best" id="pWorst"></ol></div>
+  </div>
+  <div class="cats" id="pCats"></div>
+  <p class="note">Bars show league rank among players with 30+ NNL games: green top four, orange bottom four. Measures with no better direction (like star swings per game) show no rank.</p>
+</section>
+
+<footer class="foot">
+  <details><summary>Methods and notes</summary>
+  <ul>
+    <li>Source: Project Rio database copy pulled December 7 2026. Official NNL tags: Season 4, 5, 6, 7, 7 Playoffs, 8, 9 and 10. Training tags are excluded. Three empty Season 4 games (zero innings) are dropped.</li>
+    <li>Box-score stats (AVG, OPS, ERA, WHIP, records) use every game. Play-by-play and pitch-level stats (RE24, WPA, approach, star swings, fielding) use games whose logs are complete from first pitch to final score.</li>
+    <li>Most Season 4 games were played on Rio 1.9.6, where the logs point batter, pitcher and fielder at the wrong team. They are remapped to the right player by roster slot; per-player hits in the logs then match the box scores in 99.6% of player-games.</li>
+    <li>Win probability: a logistic model on the score margin adjusted by expected runs from the base-out state, scaled by time left, fitted on NNL games. Outs above expected: gradient-boosted model, five-fold out of sample, AUC <span id="auc"></span>.</li>
+    <li>Champions: only Season 7 has a separate playoff mode. For the other seasons the champion is the winner of the last series played in the season's official mode. Season 10 is in progress.</li>
+  </ul></details>
+</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F={avg:v=>v.toFixed(3).replace(/^(-?)0\./,'$1.'),pct:v=>(100*v).toFixed(1)+'%',d1:v=>v.toFixed(1),d2:v=>v.toFixed(2),int:v=>Math.round(v).toLocaleString(),
+  s1:v=>(v>=0?'+':'')+v.toFixed(1),s2:v=>(v>=0?'+':'')+v.toFixed(2),txt:v=>esc(v)};
+const fm=(v,f)=>v==null||Number.isNaN(v)?'–':F[f](v);
+const ORDER=['S4','S5','S6','S7','S8','S9','S10'];
+const CHAMP={S4:'Flatbread (3–1 over VicklessFalcon)',S5:'Toastyy (3–1 over hellzhero)',S6:'Flatbread (3–0 over faceman)',S7:'Cezarito (3–1 over Flatbread)',S8:'Cezarito (3–0 over VicklessFalcon)',S9:'Cezarito (3–0 over VicklessFalcon)',S10:'season in progress'};
+const tip=$('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.display='none'}
+function table(el,rows,cols,o={}){
+  let key=o.sort,dir=o.dir||-1;
+  const draw=()=>{
+    const st={};cols.forEach(c=>{if(!c.d)return;const v=rows.map(r=>r[c.k]).filter(x=>x!=null);const m=v.reduce((a,b)=>a+b,0)/v.length;st[c.k]=[m,Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/v.length)||1]});
+    const tone=(c,v)=>{if(!c.d||v==null)return '';const z=c.d*(v-st[c.k][0])/st[c.k][1];return z>=.75?'up':z<=-.75?'dn':''};
+    const rs=key?[...rows].sort((a,b)=>{const x=a[key],y=b[key];if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*dir}):rows;
+    el.innerHTML='<thead><tr>'+cols.map(c=>`<th class="${c.c||''}" data-k="${c.k}"${c.k===key?` aria-sort="${dir>0?'ascending':'descending'}"`:''}>${c.l}</th>`).join('')+'</tr></thead><tbody>'+
+      rs.map(r=>`<tr class="${o.dim&&o.dim(r)?'dim':''}">`+cols.map(c=>`<td class="${c.c||''} ${tone(c,r[c.k])}">${c.r?c.r(r):fm(r[c.k],c.f||'txt')}</td>`).join('')+'</tr>').join('')+'</tbody>';
+    el.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k===key)dir=-dir;else{key=k;dir=(typeof rows[0][k]==='string')?1:-1}draw()});
+  };draw();
+}
+function bars(el,rows,k,f,base=0,keep=false){
+  rows=rows.filter(r=>r[k]!=null);if(!keep)rows.sort((a,b)=>b[k]-a[k]);
+  const vals=rows.map(r=>r[k]);const lo=Math.min(base,...vals),hi=Math.max(base,...vals),sp=hi-lo||1;const px=v=>(v-lo)/sp*100;
+  el.innerHTML=rows.map(r=>{const v=r[k],a=px(Math.min(v,base)),w=Math.max(.6,Math.abs(px(v)-px(base)));
+    return `<div class="br" data-n="${esc(r.name)}" data-v="${fm(v,f)}"><span class="nm">${esc(r.name)}</span><span class="tr"><i class="ax" style="left:${px(base)}%"></i><i class="fl" style="left:${a}%;width:${w}%;background:${v>=base?'var(--c0)':'var(--c1)'}"></i></span><span class="v">${fm(v,f)}</span></div>`}).join('');
+  el.querySelectorAll('.br').forEach(b=>{b.onmousemove=e=>showTip(e,`<b>${b.dataset.n}</b> ${b.dataset.v}`);b.onmouseleave=hideTip});
+}
+fetch('data/data.json').then(r=>r.json()).then(D=>{
+  const core=D.core,Q=core.filter(r=>r.qual),lg=Object.fromEntries(D.league.map(r=>[r.scope,r]));
+  const byName=Object.fromEntries(core.map(r=>[r.name,r]));
+  $('h-games').textContent=lg.All.G.toLocaleString();
+  $('w-hr').textContent=D.runs.weights.HR.toFixed(2);$('w-1b').textContent=D.runs.weights['1B'].toFixed(2);
+  $('compN').textContent=D.runs.complete_games+' of '+lg.All.G;$('auc').textContent=D.ap.lg.oaa_auc.toFixed(2);$('avgEx').textContent=D.runs.avg_excite.toFixed(1);
+  // 01 standings
+  const seg=$('seasonSeg');
+  const seasonCols=[{k:'name',l:'Player'},{k:'G',l:'G',f:'int'},{k:'W',l:'W',f:'int'},{k:'L',l:'L',f:'int'},{k:'Wpct',l:'Win %',f:'avg'},{k:'RG',l:'Runs per game',f:'d2'},{k:'RAG',l:'Allowed per game',f:'d2'},
+    {k:'AVG',l:'AVG',f:'avg',c:'g'},{k:'OPS',l:'OPS',f:'avg'},{k:'OPSp',l:'OPS+',f:'int'},{k:'HR',l:'HR',f:'int'},{k:'ERA',l:'ERA',f:'d2',c:'g'},{k:'WHIP',l:'WHIP',f:'d2'}];
+  const showSeason=s=>{seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
+    const L=lg[s];$('seasonSub').textContent=`Season ${s.slice(1)} · ${L.d0} to ${L.d1} · ${L.G} games`+(s==='S10'?' · in progress':` · champion: ${CHAMP[s]}`);
+    table($('seasonTable'),D.seasons.filter(r=>r.scope===s),seasonCols,{sort:'Wpct'})};
+  seg.innerHTML=ORDER.map(s=>`<button type="button" data-s="${s}">Season ${s.slice(1)}</button>`).join('');
+  seg.querySelectorAll('button').forEach(b=>b.onclick=()=>showSeason(b.dataset.s));showSeason('S10');
+  bars($('wpctBars'),Q,'Wpct','avg',.5);
+  table($('coreTable'),core,[{k:'name',l:'Player'},{k:'seasons',l:'Seasons',f:'int'},{k:'G',l:'G',f:'int'},{k:'W',l:'W',f:'int'},{k:'L',l:'L',f:'int'},{k:'Wpct',l:'Win %',f:'avg'},{k:'PO_G',l:'S7 playoff G',f:'int'},
+    {k:'AVG',l:'AVG',f:'avg',c:'g'},{k:'OBP',l:'OBP',f:'avg'},{k:'SLG',l:'SLG',f:'avg'},{k:'OPS',l:'OPS',f:'avg'},{k:'OPSp',l:'OPS+',f:'int'},{k:'HR',l:'HR',f:'int'},{k:'Kpct',l:'K %',f:'pct'},
+    {k:'ERA',l:'ERA',f:'d2',c:'g'},{k:'WHIP',l:'WHIP',f:'d2'},{k:'pKpct',l:'K % (pitching)',f:'pct'}],{sort:'G',dim:r=>!r.qual});
+  // 02 value
+  bars($('wrcBars'),Q,'wRCp','int',100);bars($('re24pBars'),Q,'RE24_pit','s1',0);bars($('re24bBars'),Q,'RE24','s1',0);
+  // 03 clutch
+  bars($('wpaBars'),Q,'WPA','s1',0);
+  const cb=D.runs.comebacks[0],wo=[...Q].sort((a,b)=>b.walkoffs-a.walkoffs)[0];
+  $('clutchTiles').innerHTML=[[D.runs.walkoffs,'Walk-offs (logged games)'],[wo.walkoffs,esc(wo.name)+"'s walk-offs, the most"],[cb.deficit,'Biggest deficit overcome (runs)'],[esc(cb.winner),`Overcame it, ${esc(cb.score)} over ${esc(cb.loser)}, ${esc(cb.season)}`]]
+    .map(([v,l])=>`<div class="tile"><span class="tv">${v}</span><span class="tl">${l}</span></div>`).join('');
+  table($('playsTable'),D.runs.plays.slice(0,10),[{k:'batter',l:'Batter'},{k:'play',l:'Play',c:'t'},{k:'pitcher',l:'Pitcher'},{k:'situation',l:'Situation',c:'t'},{k:'season',l:'Season'},{k:'date',l:'Date'},{k:'wpa_pct',l:'Win prob. swing (pts)',r:r=>(r.wpa_pct>0?'+':'')+r.wpa_pct.toFixed(1)}]);
+  table($('cbTable'),D.runs.comebacks.slice(0,8),[{k:'winner',l:'Winner'},{k:'loser',l:'Over'},{k:'deficit',l:'Down by',f:'int'},{k:'score',l:'Final'},{k:'season',l:'Season'}]);
+  table($('exTable'),D.runs.exciting.slice(0,8),[{k:'winner',l:'Winner'},{k:'loser',l:'Over'},{k:'score',l:'Final'},{k:'inn',l:'Inn',f:'int'},{k:'lead_changes',l:'Lead changes',f:'int'},{k:'excite',l:'Excite',f:'d1'},{k:'season',l:'Season'}]);
+  table($('rvTable'),Q,[{k:'name',l:'Player'},{k:'wOBA',l:'wOBA',f:'avg'},{k:'wRCp',l:'wRC+',f:'int'},{k:'RE24',l:'RE24 bat',f:'s1'},{k:'RE24_pit',l:'RE24 pitch',f:'s1'},{k:'WPA_bat',l:'WPA bat',f:'s1',c:'g'},{k:'WPA_pit',l:'WPA pitch',f:'s1'},{k:'LC_PA',l:'Late & close PA',f:'int',c:'g'},{k:'LC_OPS',l:'Late & close OPS',f:'avg'},{k:'OPS_pbp',l:'OPS (logged)',f:'avg'},{k:'walkoffs',l:'Walk-offs',f:'int'},{k:'comebacks',l:'Wins after trailing 3+',f:'int'}],{sort:'WPA_bat'});
+  // 04 approach
+  table($('apTable'),Q,[{k:'name',l:'Player'},{k:'chase',l:'Chase',f:'pct'},{k:'whiff',l:'Whiff',f:'pct'},{k:'zcontact',l:'Contact on strikes',f:'pct'},{k:'take_strike',l:'Strikes taken',f:'pct'},{k:'fp_swing',l:'First-pitch swing',f:'pct'},{k:'preK_take_ball',l:'Balls taken, 0–1 strikes',f:'pct'},{k:'twoK_take_ball',l:'Balls taken, 2 strikes',f:'pct'},
+    {k:'perfect',l:'Perfect',f:'pct',c:'g'},{k:'nice',l:'Nice',f:'pct'},{k:'sour',l:'Sour',f:'pct'},{k:'hit_on_contact',l:'Hit rate on fair contact',f:'pct'},{k:'charge_share',l:'Charge share of swings',f:'pct'},{k:'slap_share',l:'Slap share',f:'pct'}],{sort:'chase',dir:1});
+  table($('countTable'),D.ap.counts.map(r=>({...r,cnt:r.balls+'–'+r.strikes})),[{k:'cnt',l:'Count'},{k:'n',l:'Pitches',f:'int'},{k:'swing',l:'Swing rate',f:'pct'},{k:'whiff',l:'Whiff per pitch',f:'pct'},{k:'star',l:'Star swing per pitch',f:'pct'},{k:'avg',l:'AVG when PA ends here',f:'avg'}]);
+  // 05 stars
+  table($('starTable'),Q,[{k:'name',l:'Player'},{k:'star_swg',l:'Star swings per game',f:'d1'},{k:'star_share',l:'Share of swings',f:'pct'},{k:'star_hit',l:'Hit rate',f:'pct'},{k:'star_whiff',l:'Missed',f:'pct'},{k:'star_caught',l:'Fouled or caught',f:'pct'},{k:'star_perfect',l:'Perfect on contact',f:'pct'},{k:'star_burned',l:'Burned per game',f:'d2'}],{sort:'star_hit'});
+  // 06 pitching
+  table($('pitTable'),Q,[{k:'name',l:'Player'},{k:'ERA',l:'ERA',f:'d2'},{k:'WHIP',l:'WHIP',f:'d2'},{k:'pKpct',l:'K %',f:'pct'},{k:'CSW',l:'CSW',f:'pct',c:'g'},{k:'p_called',l:'Called strikes',f:'pct'},{k:'p_whiff',l:'Whiffs induced',f:'pct'},{k:'p_chase',l:'Chases induced',f:'pct'},{k:'fp_strike',l:'First-pitch strikes',f:'pct'},{k:'p_hit_allowed',l:'Hit rate allowed',f:'pct'},{k:'p_sour_induced',l:'Sour contact induced',f:'pct'}],{sort:'ERA',dir:1});
+  const MIX=[['mix_Curve','Curve','--c0'],['mix_Charge','Charge','--c1'],['mix_Perfect_charge','Perfect charge','--c2'],['mix_Changeup','Changeup or star','--c3']];
+  $('mixLegend').innerHTML=MIX.map(m=>`<span><i class="sw" style="background:var(${m[2]})"></i>${m[1]}</span>`).join('');
+  $('mixBars').innerHTML=[...Q].sort((a,b)=>a.mix_Curve-b.mix_Curve).map(r=>{const v=MIX.map(m=>m[0]==='mix_Changeup'?r.mix_Changeup+r.mix_Star:r[m[0]]);
+    const t=MIX.map((m,i)=>`${m[1]} ${(100*v[i]).toFixed(1)}%`).join(' · ');
+    return `<div class="br" data-t="${esc(r.name)}: ${t}"><span class="nm">${esc(r.name)}</span><span class="stk">${v.map((x,i)=>x>0?`<i style="width:${100*x}%;background:var(${MIX[i][2]})"></i>`:'').join('')}</span><span class="v">${(100*r.mix_Curve).toFixed(0)}%</span></div>`}).join('');
+  $('mixBars').querySelectorAll('.br').forEach(b=>{b.onmousemove=e=>showTip(e,esc(b.dataset.t));b.onmouseleave=hideTip});
+  // 07 characters
+  table($('charTable'),D.ex.chars,[{k:'char',l:'Character'},{k:'apps',l:'G',f:'int'},{k:'capt',l:'Games as captain',f:'int'},{k:'win',l:'Team win %',f:'avg',d:1},
+    {k:'pa',l:'PA',f:'int',c:'g'},{k:'AVG',l:'AVG',f:'avg',d:1},{k:'OBP',l:'OBP',f:'avg',d:1},{k:'SLG',l:'SLG',f:'avg',d:1},{k:'OPS',l:'OPS',f:'avg',d:1},{k:'OPSp',l:'OPS+',f:'int',d:1},{k:'hr',l:'HR',f:'int'},{k:'d2',l:'2B',f:'int'},{k:'rbi',l:'RBI',f:'int'},{k:'RBIG',l:'RBI per game',f:'d2',d:1},{k:'Kpct',l:'K %',f:'pct',d:-1},
+    {k:'IP',l:'IP',f:'int',c:'g'},{k:'ERA',l:'ERA',f:'d2',d:-1},{k:'pKpct',l:'K % (pitching)',f:'pct',d:1}],{sort:'OPSp'});
+  table($('capTable'),D.ex.captains.filter(r=>byName[r.player]&&byName[r.player].qual),[{k:'player',l:'Player'},{k:'captains',l:'Top captains (games)',c:'t'}],{sort:'player',dir:1});
+  // greatest seasons
+  const CS=D.cs,who=r=>esc(r.player)+' · '+esc(r.label),sn=r=>'S'+r.season.slice(1);
+  const AW=CS.awards;
+  const TROPHY='<svg class="tro" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v3a4 4 0 0 1-3 3.87V11h2v2H5v-2h2V8.87A4 4 0 0 1 4 5V2zm-3 1h2v2a2 2 0 0 0 1 1.73V8A3.5 3.5 0 0 1 1 5V3zm14 0v2a3.5 3.5 0 0 1-3 3V6.73A2 2 0 0 0 13 5V3h2z"/></svg>';
+  const awardsOf=r=>AW.filter(w=>w.season===r.season&&w.player===r.player&&w.label===r.label).map(w=>w.award+(w.src==='data'?' (data pick)':''));
+  const whoT=r=>{const aw=awardsOf(r);return who(r)+(aw.length?` <span class="aw" title="${aw.join(', ')}">${TROPHY}<span class="awl">${aw.join(', ')}</span></span>`:'')};
+  const CY=Object.fromEntries(CS.cy.map(r=>[r.season,r])),BT=Object.fromEntries(CS.boot.map(r=>[r.season,r]));
+  const cell=(s,a)=>{const w=AW.find(x=>x.season===s&&x.award===a);if(!w)return '–';
+    return `<b>${esc(w.player)} · ${esc(w.label)}</b>${TROPHY}${w.src==='data'?' <span class="awl" style="white-space:nowrap">data pick</span>':''}<br><span class="awl" style="margin:0">${esc(w.line)}</span>`};
+  const AWS=['S4','S5','S6','S7','S8','S9'];
+  $('awTable').innerHTML='<thead><tr><th>Season</th><th class="t">MVP</th><th class="t">Cy Young</th><th class="t">Bootani (two-way)</th></tr></thead><tbody>'+
+    AWS.map(s=>`<tr><td>Season ${s.slice(1)}</td>${['MVP','Cy Young','Bootani'].map(a=>`<td class="t">${cell(s,a)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  table($('bestHit'),CS.hit.map((r,i)=>({...r,rk:i+1,who:whoT(r),s:sn(r)})),[{k:'rk',l:'#',f:'int'},{k:'who',l:'Player · character',c:'t',r:r=>r.who},{k:'s',l:'Season'},{k:'G',l:'G',f:'int'},{k:'PA',l:'PA',f:'int'},
+    {k:'AVG',l:'AVG',f:'avg',c:'g'},{k:'OBP',l:'OBP',f:'avg'},{k:'SLG',l:'SLG',f:'avg'},{k:'OPS',l:'OPS',f:'avg'},{k:'OPSp',l:'OPS+',f:'int'},{k:'hr',l:'HR',f:'int',c:'g'},{k:'rbi',l:'RBI',f:'int'},{k:'k',l:'K',f:'int'},{k:'wRAA',l:'Runs above average',f:'s1',c:'g'}],{sort:'wRAA'});
+  table($('bestPit'),CS.pit.map((r,i)=>({...r,rk:i+1,who:whoT(r),s:sn(r)})),[{k:'rk',l:'#',f:'int'},{k:'who',l:'Player · character',c:'t',r:r=>r.who},{k:'s',l:'Season'},{k:'G',l:'G',f:'int'},{k:'IP',l:'IP',f:'d1'},
+    {k:'ERA',l:'ERA',f:'d2',c:'g'},{k:'ERAp',l:'ERA+',f:'int'},{k:'WHIP',l:'WHIP',f:'d2'},{k:'pK',l:'K %',f:'pct'},{k:'kp',l:'K',f:'int',c:'g'},{k:'hra',l:'HR allowed',f:'int'},{k:'RS',l:'Runs saved',f:'s1',c:'g'}],{sort:'RS'});
+  table($('bestTwo'),CS.two.map((r,i)=>({...r,rk:i+1,who:whoT(r),s:sn(r)})),[{k:'rk',l:'#',f:'int'},{k:'who',l:'Player · character',c:'t',r:r=>r.who},{k:'s',l:'Season'},{k:'G',l:'G',f:'int'},
+    {k:'PA',l:'PA',f:'int',c:'g'},{k:'OPS',l:'OPS',f:'avg'},{k:'OPSp',l:'OPS+',f:'int'},{k:'hr',l:'HR',f:'int'},{k:'rbi',l:'RBI',f:'int'},{k:'IP',l:'IP',f:'d1',c:'g'},{k:'ERA',l:'ERA',f:'d2'},{k:'ERAp',l:'ERA+',f:'int'},{k:'kp',l:'K',f:'int'},
+    {k:'wRAA',l:'Batting runs',f:'s1',c:'g'},{k:'RS',l:'Pitching runs',f:'s1'},{k:'TW',l:'Total',f:'s1'}],{sort:'TW'});
+  // stadiums
+  const SD=D.stad,SN=['Bowser Castle','DK Jungle','Mario Stadium','Peach Garden','Wario Palace','Yoshi Park'];
+  table($('stTable'),SD.stadiums.map(r=>({...r,name:r.stadium})),[{k:'name',l:'Stadium'},{k:'G',l:'Games',f:'int'},{k:'RG',l:'Runs per team-game',f:'d2',d:1},{k:'run_factor',l:'Run factor',f:'int',d:1},{k:'HRG',l:'HR per team-game',f:'d2',d:1},{k:'hr_factor',l:'HR factor',f:'int',d:1},
+    {k:'AVG',l:'AVG',f:'avg',d:1,c:'g'},{k:'OBP',l:'OBP',f:'avg',d:1},{k:'SLG',l:'SLG',f:'avg',d:1},{k:'OPS',l:'OPS',f:'avg',d:1},{k:'Kpct',l:'K %',f:'pct',d:-1},{k:'ERA',l:'ERA',f:'d2',d:1},{k:'WHIP',l:'WHIP',f:'d2',d:1},
+    {k:'hit_on_contact',l:'Hit rate on contact',f:'pct',d:1,c:'g'},{k:'hr_on_contact',l:'HR rate on contact',f:'pct',d:1},{k:'star_hit',l:'Star hit rate',f:'pct',d:1},{k:'home_wpct',l:'Home win %',f:'avg',c:'g'},{k:'mercy',l:'Ended early',f:'pct'},{k:'extras',l:'Extra innings',f:'pct'}],{sort:'RG'});
+  table($('stBest'),SD.stadiums.map(r=>({...r,name:r.stadium})),[{k:'name',l:'Stadium'},{k:'bat',l:'Top hitters (OPS)',c:'t'},{k:'pit',l:'Top pitchers (ERA)',c:'t'},{k:'hr_leader',l:'Most home runs',c:'t'}],{sort:'name',dir:1});
+  const SH=Object.fromEntries(SD.share.map(r=>[r.name,r]));
+  table($('stFav'),SD.fav.filter(r=>byName[r.name]&&byName[r.name].qual).map(r=>({...r,fav_l:r.fav})),[{k:'name',l:'Player'},{k:'home_G',l:'Home G',f:'int'},{k:'fav_l',l:'Most-used home park',c:'t'},{k:'fav_share',l:'Share',f:'pct'},{k:'home_wpct',l:'Home win %',f:'avg'}],{sort:'home_G'});
+  table($('stSeason'),ORDER.map(s=>({...SD.by_season.find(r=>r.season===s),name:'Season '+s.slice(1)})),[{k:'name',l:'Season'},...SN.map(n=>({k:n,l:n,f:'pct'}))]);
+  // 09 h2h
+  const P=[...Q].sort((a,b)=>b.G-a.G).map(r=>r.name),H={};D.ex.h2h.forEach(r=>H[r.player+'|'+r.opp]=r);
+  $('h2h').innerHTML='<thead><tr><th>vs</th>'+P.map(p=>`<th>${esc(p)}</th>`).join('')+'</tr></thead><tbody>'+P.map(a=>'<tr><td>'+esc(a)+'</td>'+P.map(b=>{
+    if(a===b)return '<td>–</td>';const r=H[a+'|'+b];if(!r)return '<td></td>';const w=r.W/r.G,al=Math.min(.55,Math.abs(w-.5)*1.1);
+    const bg=w===.5?'transparent':`color-mix(in srgb, var(${w>.5?'--c0':'--c1'}) ${Math.round(al*100)}%, transparent)`;
+    return `<td style="background:${bg}" data-t="${esc(a)} vs ${esc(b)}: ${r.W}–${r.G-r.W}, runs ${r.RF}–${r.RA}">${r.W}–${r.G-r.W}</td>`}).join('')+'</tr>').join('')+'</tbody>';
+  $('h2h').querySelectorAll('td[data-t]').forEach(c=>{c.onmousemove=e=>showTip(e,esc(c.dataset.t));c.onmouseleave=hideTip});
+  // 10 fielding
+  bars($('oaaBars'),Q,'oaa100','s2',0);
+  table($('fldTable'),Q,[{k:'name',l:'Player'},{k:'oaa',l:'OAA total',f:'s1'},{k:'jump_pg',l:'Jump catches per game',f:'d2'},{k:'dp_pg',l:'DPs turned per game',f:'d2'},{k:'gidp_pg',l:'GIDP per game',f:'d2',c:'g'}],{sort:'oaa'});
+  // 11 eras
+  const AS=Object.fromEntries(D.ap.season.map(r=>[r.season,r]));
+  table($('eraTable'),ORDER.map(s=>({...lg[s],...AS[s],name:'Season '+s.slice(1)})),[{k:'name',l:'Season'},{k:'G',l:'Games',f:'int'},{k:'RG',l:'Runs per team-game',f:'d2'},{k:'AVG',l:'AVG',f:'avg'},{k:'OPS',l:'OPS',f:'avg'},{k:'HRG',l:'HR per team-game',f:'d2'},{k:'ERA',l:'ERA',f:'d2'},{k:'Kpct',l:'K %',f:'pct'},{k:'mercy',l:'Games ended early',f:'pct'},
+    {k:'chase',l:'Chase',f:'pct',c:'g'},{k:'whiff',l:'Whiff',f:'pct'},{k:'star_rate',l:'Star share of swings',f:'pct'},{k:'star_hit',l:'Star hit rate',f:'pct'},{k:'perfect',l:'Perfect contact',f:'pct'}]);
+  // training
+  const T=D.tr,OW=Object.fromEntries(T.official_wpct_overall.map(r=>[r.name,r.Wpct]));
+  $('trR').textContent=T.r_volume_wpct==null?'–':T.r_volume_wpct.toFixed(2);
+  bars($('trBars'),ORDER.filter(s=>T.by_season[s]).map(s=>({name:'Season '+s.slice(1),n:T.by_season[s]})),'n','int',0,true);
+  table($('trTable'),T.players.map(r=>({...r,OW:OW[r.name]??null})),[{k:'name',l:'Player'},{k:'TG',l:'Training G',f:'int'},{k:'TW',l:'W',f:'int'},{k:'TL',l:'L',f:'int'},{k:'TWpct',l:'Training win %',f:'avg'},{k:'TRG',l:'Runs per game',f:'d2'},{k:'TRAG',l:'Allowed per game',f:'d2'},{k:'OW',l:'Official win %',f:'avg',c:'g'}],{sort:'TG'});
+  // champions
+  const cc={};ORDER.slice(0,6).forEach(s=>{const n=CHAMP[s].split(' (')[0];cc[n]=(cc[n]||[]).concat(s)});
+  $('champTiles').innerHTML=Object.entries(cc).sort((a,b)=>b[1].length-a[1].length).map(([n,ss])=>`<div class="tile"><span class="tv">${ss.length}</span><span class="tl">${esc(n)}: ${ss.map(s=>'S'+s.slice(1)).join(', ')}</span></div>`).join('')+'<div class="tile"><span class="tv">S10</span><span class="tl">In progress</span></div>';
+  // 12 player report
+  const sel=$('pSel'),names=[...core].sort((a,b)=>b.qual-a.qual||a.name.localeCompare(b.name));
+  sel.innerHTML='<optgroup label="30+ games">'+names.filter(r=>r.qual).map(r=>`<option>${esc(r.name)}</option>`).join('')+'</optgroup><optgroup label="Fewer games (not ranked)">'+names.filter(r=>!r.qual).map(r=>`<option>${esc(r.name)}</option>`).join('')+'</optgroup>';
+  const caps=Object.fromEntries(D.ex.captains.map(r=>[r.player,r.captains]));
+  const NOBEST=new Set(['Record','Clutch & value']);const SKIP=new Set(['ERA','WHIP','wRCp','OPSp']);
+  const color=r=>r.rank==null?'var(--mut)':r.rank<=4?'var(--ok)':r.rank>r.of-4?'var(--bad)':'var(--c0)';
+  const showP=n=>{const p=byName[n],R=D.report[n];sel.value=n;
+    $('pName').textContent=n;$('pSub').textContent=`${p.seasons} season${p.seasons>1?'s':''} · ${p.G} official games`+(p.qual?'':' · under 30 games, not ranked');
+    $('pTiles').innerHTML=[[`${p.W}–${p.L}`,'Record'],[F.avg(p.Wpct),'Win %'],[fm(p.wRCp,'int'),'wRC+'],[fm(p.ERA,'d2'),'ERA'],[fm(p.WPA,'s1'),'Win probability added'],[esc(caps[n]||'–'),'Top captains']]
+      .map(([v,l],i)=>`<div class="tile"><span class="tv"${i===5?' style="font-size:17px;font-family:var(--sans)"':''}>${v}</span><span class="tl">${l}</span></div>`).join('');
+    const rk=R.filter(r=>r.rank!=null&&!NOBEST.has(r.cat)&&!SKIP.has(r.k));
+    const li=r=>`<li><b>${esc(r.label)}</b>: ${fm(r.v,r.fmt)} (rank ${r.rank} of ${r.of})</li>`;
+    $('pBest').innerHTML=p.qual?[...rk].sort((a,b)=>a.rank/a.of-b.rank/b.of).slice(0,5).map(li).join(''):'<li>Not ranked (under 30 games)</li>';
+    $('pWorst').innerHTML=p.qual?[...rk].sort((a,b)=>b.rank/b.of-a.rank/a.of).slice(0,5).map(li).join(''):'<li>Not ranked (under 30 games)</li>';
+    $('pCats').innerHTML=D.cats.map(c=>`<div class="card"><h3>${esc(c)}</h3>`+R.filter(r=>r.cat===c).map(r=>{const share=r.rank==null?0:1-(r.rank-1)/Math.max(r.of-1,1);
+      return `<div class="mr"><span>${esc(r.label)}</span><span class="v">${fm(r.v,r.fmt)}</span><span class="trk"><i class="fl" style="width:${r.rank==null?0:Math.max(4,share*100)}%;background:${color(r)}"></i></span><span class="rk">${r.rank==null?'':r.rank+' of '+r.of}</span></div>`}).join('')+'</div>').join('');
+    try{history.replaceState(null,'','#report')}catch(e){}};
+  sel.onchange=()=>showP(sel.value);showP(Q.sort((a,b)=>b.G-a.G)[0].name);
+}).catch(e=>{document.querySelector('.lede').textContent='The data file did not load. Reload the page to try again.';console.error(e)});
+}
+</script>
+</body>
+</html>

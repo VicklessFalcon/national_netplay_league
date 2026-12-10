@@ -1,0 +1,33 @@
+# National Netplay League (NNL)
+
+League recap for the National Netplay League, a Mario Superstar Baseball netplay league on Project Rio (Superstars On, auction-drafted rosters with duplicate characters, MLB-style rules).
+
+- `index.html`: the recap page (standings, run value, clutch, approach, star swings, pitching, characters, greatest seasons and awards, stadiums, rivalries, fielding, season trends, training, player reports). Open it through a web server or GitHub Pages; it loads `data/data.json`.
+- `data/data.json`: everything the page shows, built by the analysis scripts.
+- `analysis/`: Python scripts that build the data from a Project Rio database Parquet export.
+
+## Scope
+Official NNL game modes only: Season 4, 5, 6, 7, 7 Playoffs, 8, 9 and 10. Training modes (friendlies) appear only in the Training section.
+Champions: Season 7 has its own playoff mode; for other seasons the final is the last series played in the official mode.
+
+## Conventions
+- Duplicates: when a team rosters the same character twice, the one batting first in a game is Character-1, the second Character-2.
+- Bowser R: a right-handed Bowser is its own character ("Bowser R"); left-handed Bowser is the default "Bowser".
+- Rio 1.9.x games (most of Season 4) record batter, pitcher and fielder ids on the wrong team in the pitch logs; `base.py` remaps them by roster slot. Box scores are unaffected.
+
+## Rebuild
+Needs Python 3 with `duckdb`, `pyarrow`, `pandas`, `numpy`, `scikit-learn`. Set `D` in `base.py` and `training.py` to the folder holding the Rio Parquet export, then run in order:
+
+```
+python analysis/base.py
+python analysis/core.py
+python analysis/runs.py
+python analysis/approach.py
+python analysis/extras.py
+python analysis/training.py
+python analysis/char_seasons.py
+python analysis/stadiums.py
+python analysis/build_data.py
+```
+
+`build_data.py` writes `data.json`; copy it to `data/data.json`.
