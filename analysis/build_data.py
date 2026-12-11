@@ -14,7 +14,7 @@ M=[('Wpct','Win %',1,'avg','Record'),('RG','Runs per game',1,'d2','Record'),('RA
  ('perfect','Perfect contact',1,'pct','Contact'),('nice','Nice contact',1,'pct','Contact'),('sour','Sour contact',-1,'pct','Contact'),('hit_on_contact','Hit rate on fair contact',1,'pct','Contact'),('power','Average ball power',1,'int','Contact'),
  ('ERA','ERA',-1,'d2','Pitching'),('WHIP','WHIP',-1,'d2','Pitching'),('pKpct','K % (pitching)',1,'pct','Pitching'),('CSW','Called strikes + whiffs',1,'pct','Pitching'),('p_chase','Chases induced',1,'pct','Pitching'),('p_whiff','Whiffs induced',1,'pct','Pitching'),('fp_strike','First-pitch strikes',1,'pct','Pitching'),('p_hit_allowed','Hit rate allowed on contact',-1,'pct','Pitching'),
  ('oaa100','Outs above expected per 100 balls in play',1,'d2','Fielding'),('jump_pg','Jumping catches per game',1,'d2','Fielding'),('dp_pg','Double plays turned per game',1,'d2','Fielding'),
- ('WPA','Win probability added',1,'d1','Clutch & value'),('RE24','Runs added batting',1,'d1','Clutch & value'),('RE24_pit','Runs saved pitching',1,'d1','Clutch & value'),('LC_OPS','Late & close OPS',1,'avg','Clutch & value'),('walkoffs','Walk-offs',1,'int','Clutch & value'),('comebacks','Wins after trailing by 3+',1,'int','Clutch & value'),
+ ('WPA','Win probability added',1,'d1','Clutch & value'),('XR','Runs added batting (xRuns)',1,'d1','Clutch & value'),('XR_pit','Runs saved pitching (xRuns)',1,'d1','Clutch & value'),('LC_OPS','Late & close OPS',1,'avg','Clutch & value'),('walkoffs','Walk-offs',1,'int','Clutch & value'),('comebacks','Wins after trailing by 3+',1,'int','Clutch & value'),
  ('gidp_pg','Double plays hit into per game',-1,'d2','Batting')]
 q=allt[allt.qual].copy()
 ranks={}

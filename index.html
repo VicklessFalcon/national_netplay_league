@@ -126,18 +126,17 @@ select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radiu
 <section id="value">
   <p class="num">02 · Run value</p>
   <h2>Cezarito is the league's best hitter (144 wRC+), and VicklessFalcon has saved the most runs on the mound</h2>
-  <p class="p">wOBA weighs each way of reaching base by how many runs it is worth in NNL games, measured from every base-out situation in the league's play-by-play. Here a home run is worth <b id="w-hr"></b> and a single <b id="w-1b"></b>. wRC+ turns that into a 100-is-average scale. RE24 adds up how much each plate appearance changed the expected runs in the inning, for the batter and against the pitcher. VicklessFalcon's +230 runs is the best pitching mark in the league, and the league's lowest ERA backs it up. Cezarito's +318 at the plate is the best batting mark.</p>
+  <p class="p">wOBA weighs each way of reaching base by how many runs it is worth in NNL games, measured from every base-out situation in the league's play-by-play. Here a home run is worth <b id="w-hr"></b> and a single <b id="w-1b"></b>. wRC+ turns that into a 100-is-average scale.</p>
   <div class="card"><p class="sub">wRC+ (100 = league average)</p><div class="bars" id="wrcBars"></div></div>
-  <p class="p">RE24 credits the situation: a bases-loaded, no-out grand slam counts for far more than a solo shot. xRuns uses context-neutral linear weights instead, so every home run is worth the same (<b id="w-hr2"></b> above an out) whatever the bases and outs. Both use the same complete-log games, so the columns compare directly. The leaders barely move: Cezarito still tops the hitters and VicklessFalcon the pitchers.</p>
+  <p class="p">xRuns counts runs above average from what happened on each plate appearance, using context-neutral linear weights: every home run is worth the same (<b id="w-hr2"></b> above an out), whether it is a solo shot or a grand slam. Cezarito's +<span id="xrTopB"></span> at the plate and VicklessFalcon's +<span id="xrTopP"></span> on the mound lead the league.</p>
   <div class="two">
-    <div class="card"><p class="sub">Runs saved pitching (RE24)</p><div class="bars" id="re24pBars"></div></div>
+    <div class="card"><p class="sub">Runs added batting (xRuns)</p><div class="bars" id="xrbBars"></div></div>
     <div class="card"><p class="sub">Runs saved pitching (xRuns)</p><div class="bars" id="xrpBars"></div></div>
   </div>
-  <div class="two">
-    <div class="card"><p class="sub">Runs added batting (RE24)</p><div class="bars" id="re24bBars"></div></div>
-    <div class="card"><p class="sub">Runs added batting (xRuns)</p><div class="bars" id="xrbBars"></div></div>
-  </div>
-  <p class="note">RE24 and xRuns come from complete play-by-play logs (<span id="compN"></span> of the games), so totals scale with games logged. Both are runs above league average.</p>
+  <p class="p">A pitcher's runs saved mixes their own work with their defense and luck. A contact model values every ball in play by how it was hit (power, angle, speed, landing spot, swing and pitch type), so it shows the runs a pitcher should have saved from the contact they allowed. The gap between the actual and the expected runs saved is defense and luck. The model calls <span id="xcAcc"></span> of held-out balls in play correctly.</p>
+  <div class="card"><p class="sub">Expected runs saved from contact allowed</p><div class="bars" id="xcpBars"></div></div>
+  <div class="card scroll"><p class="sub">Runs saved: actual vs expected, players with 30+ games</p><table id="xcTable"></table><p class="note">Walks, hit batters and strikeouts count at their actual value in both columns; only balls in play are re-valued. Defense and luck estimates are rough, about ±30 runs over a career.</p></div>
+  <p class="note">xRuns come from complete play-by-play logs (<span id="compN"></span> of the games), so totals scale with games logged. All values are runs above league average.</p>
 </section>
 
 <section id="clutch">
@@ -145,6 +144,11 @@ select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radiu
   <h2>Flatbread leads in win probability added; VicklessFalcon has the most walk-offs</h2>
   <p class="p">Win probability added (WPA) credits every plate appearance with how much it moved the chance of winning, as a batter and as a pitcher. A total of +10 means plays worth about ten extra wins. Most of Flatbread's comes from the mound (+18.5); Cezarito's splits evenly between batting and pitching.</p>
   <div class="card"><p class="sub">Total WPA, batting + pitching</p><div class="bars" id="wpaBars"></div></div>
+  <p class="p">RE24 credits the situation: it adds up how much each plate appearance changed the expected runs in the inning, so a bases-loaded, no-out grand slam counts for far more than a solo shot. Situational runs are RE24 minus xRuns: the runs a player added (or saved) by doing better or worse when runners were on and outs mattered.</p>
+  <div class="two">
+    <div class="card"><p class="sub">Runs added batting (RE24)</p><div class="bars" id="re24bBars"></div></div>
+    <div class="card"><p class="sub">Runs saved pitching (RE24)</p><div class="bars" id="re24pBars"></div></div>
+  </div>
   <div class="tiles" id="clutchTiles"></div>
   <div class="card scroll"><p class="sub">Biggest plays</p><table id="playsTable"></table></div>
   <div class="two">
@@ -315,16 +319,18 @@ fetch('data/data.json').then(r=>r.json()).then(D=>{
     {k:'AVG',l:'AVG',f:'avg',c:'g'},{k:'OBP',l:'OBP',f:'avg'},{k:'SLG',l:'SLG',f:'avg'},{k:'OPS',l:'OPS',f:'avg'},{k:'OPSp',l:'OPS+',f:'int'},{k:'HR',l:'HR',f:'int'},{k:'Kpct',l:'K %',f:'pct'},
     {k:'ERA',l:'ERA',f:'d2',c:'g'},{k:'WHIP',l:'WHIP',f:'d2'},{k:'pKpct',l:'K % (pitching)',f:'pct'}],{sort:'G',dim:r=>!r.qual});
   // 02 value
-  bars($('wrcBars'),Q,'wRCp','int',100);bars($('re24pBars'),Q,'RE24_pit','s1',0);bars($('re24bBars'),Q,'RE24','s1',0);bars($('xrpBars'),Q,'XR_pit','s1',0);bars($('xrbBars'),Q,'XR','s1',0);
+  bars($('wrcBars'),Q,'wRCp','int',100);bars($('xrpBars'),Q,'XR_pit','s1',0);bars($('xrbBars'),Q,'XR','s1',0);bars($('xcpBars'),Q,'XC_pit','s1',0);
+  {const mx=k=>Math.max(...Q.map(r=>r[k]??-1e9));$('xrTopB').textContent=mx('XR').toFixed(0);$('xrTopP').textContent=mx('XR_pit').toFixed(0);$('xcAcc').textContent=Math.round(100*D.runs.xc_acc)+'%';}
+  table($('xcTable'),Q,[{k:'name',l:'Player'},{k:'XR_pit',l:'Actual runs saved',f:'s1'},{k:'XC_pit',l:'Expected from contact',f:'s1'},{k:'XC_gap',l:'Defense and luck',f:'s1',d:1},{k:'XR',l:'xRuns bat',f:'s1',c:'g'},{k:'XC',l:'Expected bat from contact',f:'s1'}],{sort:'XC_pit'});
   // 03 clutch
-  bars($('wpaBars'),Q,'WPA','s1',0);
+  bars($('wpaBars'),Q,'WPA','s1',0);bars($('re24bBars'),Q,'RE24','s1',0);bars($('re24pBars'),Q,'RE24_pit','s1',0);
   const cb=D.runs.comebacks[0],wo=[...Q].sort((a,b)=>b.walkoffs-a.walkoffs)[0];
   $('clutchTiles').innerHTML=[[D.runs.walkoffs,'Walk-offs (logged games)'],[wo.walkoffs,esc(wo.name)+"'s walk-offs, the most"],[cb.deficit,'Biggest deficit overcome (runs)'],[esc(cb.winner),`Overcame it, ${esc(cb.score)} over ${esc(cb.loser)}, ${esc(cb.season)}`]]
     .map(([v,l])=>`<div class="tile"><span class="tv">${v}</span><span class="tl">${l}</span></div>`).join('');
   table($('playsTable'),D.runs.plays.slice(0,10),[{k:'batter',l:'Batter'},{k:'play',l:'Play',c:'t'},{k:'pitcher',l:'Pitcher'},{k:'situation',l:'Situation',c:'t'},{k:'season',l:'Season'},{k:'date',l:'Date'},{k:'wpa_pct',l:'Win prob. swing (pts)',r:r=>(r.wpa_pct>0?'+':'')+r.wpa_pct.toFixed(1)}]);
   table($('cbTable'),D.runs.comebacks.slice(0,8),[{k:'winner',l:'Winner'},{k:'loser',l:'Over'},{k:'deficit',l:'Down by',f:'int'},{k:'score',l:'Final'},{k:'season',l:'Season'}]);
   table($('exTable'),D.runs.exciting.slice(0,8),[{k:'winner',l:'Winner'},{k:'loser',l:'Over'},{k:'score',l:'Final'},{k:'inn',l:'Inn',f:'int'},{k:'lead_changes',l:'Lead changes',f:'int'},{k:'excite',l:'Excite',f:'d1'},{k:'season',l:'Season'}]);
-  table($('rvTable'),Q,[{k:'name',l:'Player'},{k:'wOBA',l:'wOBA',f:'avg'},{k:'wRCp',l:'wRC+',f:'int'},{k:'RE24',l:'RE24 bat',f:'s1'},{k:'RE24_pit',l:'RE24 pitch',f:'s1'},{k:'XR',l:'xRuns bat',f:'s1'},{k:'XR_pit',l:'xRuns pitch',f:'s1'},{k:'WPA_bat',l:'WPA bat',f:'s1',c:'g'},{k:'WPA_pit',l:'WPA pitch',f:'s1'},{k:'LC_PA',l:'Late & close PA',f:'int',c:'g'},{k:'LC_OPS',l:'Late & close OPS',f:'avg'},{k:'OPS_pbp',l:'OPS (logged)',f:'avg'},{k:'walkoffs',l:'Walk-offs',f:'int'},{k:'comebacks',l:'Wins after trailing 3+',f:'int'}],{sort:'WPA_bat'});
+  table($('rvTable'),Q,[{k:'name',l:'Player'},{k:'wOBA',l:'wOBA',f:'avg'},{k:'wRCp',l:'wRC+',f:'int'},{k:'RE24',l:'RE24 bat',f:'s1'},{k:'RE24_pit',l:'RE24 pitch',f:'s1'},{k:'SIT',l:'Situational runs bat',f:'s1',d:1},{k:'SIT_pit',l:'Situational runs pitch',f:'s1',d:1},{k:'WPA_bat',l:'WPA bat',f:'s1',c:'g'},{k:'WPA_pit',l:'WPA pitch',f:'s1'},{k:'LC_PA',l:'Late & close PA',f:'int',c:'g'},{k:'LC_OPS',l:'Late & close OPS',f:'avg'},{k:'OPS_pbp',l:'OPS (logged)',f:'avg'},{k:'walkoffs',l:'Walk-offs',f:'int'},{k:'comebacks',l:'Wins after trailing 3+',f:'int'}],{sort:'WPA_bat'});
   // 04 approach
   table($('apTable'),Q,[{k:'name',l:'Player'},{k:'chase',l:'Chase',f:'pct'},{k:'whiff',l:'Whiff',f:'pct'},{k:'zcontact',l:'Contact on strikes',f:'pct'},{k:'take_strike',l:'Strikes taken',f:'pct'},{k:'fp_swing',l:'First-pitch swing',f:'pct'},{k:'preK_take_ball',l:'Balls taken, 0–1 strikes',f:'pct'},{k:'twoK_take_ball',l:'Balls taken, 2 strikes',f:'pct'},
     {k:'perfect',l:'Perfect',f:'pct',c:'g'},{k:'nice',l:'Nice',f:'pct'},{k:'sour',l:'Sour',f:'pct'},{k:'hit_on_contact',l:'Hit rate on fair contact',f:'pct'},{k:'charge_share',l:'Charge share of swings',f:'pct'},{k:'slap_share',l:'Slap share',f:'pct'}],{sort:'chase',dir:1});

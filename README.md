@@ -22,6 +22,7 @@ Needs Python 3 with `duckdb`, `pyarrow`, `pandas`, `numpy`, `scikit-learn`. Set 
 python analysis/base.py
 python analysis/core.py
 python analysis/runs.py
+python analysis/xcontact.py
 python analysis/approach.py
 python analysis/extras.py
 python analysis/training.py
