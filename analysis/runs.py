@@ -86,7 +86,11 @@ for p_,d in pa.groupby('bat'):
     lc=d[d.late_close]
     out.append(dict(name=p_,wOBA=woba,wRCp=wrcp,RE24=d.re24.sum(),RE24_pit=-pd_.re24.sum(),WPA_bat=d.wpa.sum(),WPA_pit=-pd_.wpa.sum(),
        LC_PA=len(lc),LC_OPS=ops(lc),OPS_pbp=ops(d),walkoffs=int((wo.bat==p_).sum()),comebacks=int(((cb.winner==p_)&(cb.deficit>=3)).sum())))
-T=pd.DataFrame(out); T['WPA']=T.WPA_bat+T.WPA_pit; T.to_parquet(I+'runvalue.parquet')
+T=pd.DataFrame(out); T['WPA']=T.WPA_bat+T.WPA_pit
+# xRuns: context-neutral linear weights (every HR worth the same whatever the bases/outs); runs above average, sac bunts (13) dropped
+xp=pa[pa.result_of_ab!=13].copy(); xp['v']=xp.grp.map(wt).fillna(0); lgv=xp.v.mean()
+T['XR']=T.name.map(xp.groupby('bat').v.agg(lambda v:(v-lgv).sum())); T['XR_pit']=T.name.map(xp.groupby('pit').v.agg(lambda v:(lgv-v).sum()))
+T.to_parquet(I+"runvalue.parquet")
 json.dump(dict(weights=weights,scale=scale,lgRPA=lgRPA,beta=beta.tolist(),walkoffs=len(wo),complete_games=int(ev.game_id.nunique()),
   RE={f"{o}-{b}":v for (o,b),v in RE.items()},plays=plays,comebacks=cb.sort_values(['deficit','date'],ascending=[False,False]).head(10).to_dict('records'),
   exciting=ex.head(10).to_dict('records'),avg_excite=float(ex.excite.mean())),open(I+'runs.json','w'),indent=1,default=str)

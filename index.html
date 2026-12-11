@@ -127,11 +127,17 @@ select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radiu
   <p class="num">02 · Run value</p>
   <h2>Cezarito is the league's best hitter (144 wRC+), and VicklessFalcon has saved the most runs on the mound</h2>
   <p class="p">wOBA weighs each way of reaching base by how many runs it is worth in NNL games, measured from every base-out situation in the league's play-by-play. Here a home run is worth <b id="w-hr"></b> and a single <b id="w-1b"></b>. wRC+ turns that into a 100-is-average scale. RE24 adds up how much each plate appearance changed the expected runs in the inning, for the batter and against the pitcher. VicklessFalcon's +230 runs is the best pitching mark in the league, and the league's lowest ERA backs it up. Cezarito's +318 at the plate is the best batting mark.</p>
+  <div class="card"><p class="sub">wRC+ (100 = league average)</p><div class="bars" id="wrcBars"></div></div>
+  <p class="p">RE24 credits the situation: a bases-loaded, no-out grand slam counts for far more than a solo shot. xRuns uses context-neutral linear weights instead, so every home run is worth the same (<b id="w-hr2"></b> above an out) whatever the bases and outs. Both use the same complete-log games, so the columns compare directly. The leaders barely move: Cezarito still tops the hitters and VicklessFalcon the pitchers.</p>
   <div class="two">
-    <div class="card"><p class="sub">wRC+ (100 = league average)</p><div class="bars" id="wrcBars"></div></div>
     <div class="card"><p class="sub">Runs saved pitching (RE24)</p><div class="bars" id="re24pBars"></div></div>
+    <div class="card"><p class="sub">Runs saved pitching (xRuns)</p><div class="bars" id="xrpBars"></div></div>
   </div>
-  <div class="card"><p class="sub">Runs added batting (RE24)</p><div class="bars" id="re24bBars"></div><p class="note">RE24 comes from complete play-by-play logs (<span id="compN"></span> of the games), so totals scale with games logged.</p></div>
+  <div class="two">
+    <div class="card"><p class="sub">Runs added batting (RE24)</p><div class="bars" id="re24bBars"></div></div>
+    <div class="card"><p class="sub">Runs added batting (xRuns)</p><div class="bars" id="xrbBars"></div></div>
+  </div>
+  <p class="note">RE24 and xRuns come from complete play-by-play logs (<span id="compN"></span> of the games), so totals scale with games logged. Both are runs above league average.</p>
 </section>
 
 <section id="clutch">
@@ -251,7 +257,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radiu
   <details><summary>Methods and notes</summary>
   <ul>
     <li>Source: Project Rio database copy pulled December 7 2026. Official NNL tags: Season 4, 5, 6, 7, 7 Playoffs, 8, 9 and 10. Training tags are excluded. Three empty Season 4 games (zero innings) are dropped.</li>
-    <li>Box-score stats (AVG, OPS, ERA, WHIP, records) use every game. Play-by-play and pitch-level stats (RE24, WPA, approach, star swings, fielding) use games whose logs are complete from first pitch to final score.</li>
+    <li>Box-score stats (AVG, OPS, ERA, WHIP, records) use every game. Play-by-play and pitch-level stats (RE24, xRuns, WPA, approach, star swings, fielding) use games whose logs are complete from first pitch to final score.</li>
     <li>Most Season 4 games were played on Rio 1.9.6, where the logs point batter, pitcher and fielder at the wrong team. They are remapped to the right player by roster slot; per-player hits in the logs then match the box scores in 99.6% of player-games.</li>
     <li>Win probability: a logistic model on the score margin adjusted by expected runs from the base-out state, scaled by time left, fitted on NNL games. Outs above expected: gradient-boosted model, five-fold out of sample, AUC <span id="auc"></span>.</li>
     <li>Champions: only Season 7 has a separate playoff mode. For the other seasons the champion is the winner of the last series played in the season's official mode. Season 10 is in progress.</li>
@@ -293,7 +299,7 @@ fetch('data/data.json').then(r=>r.json()).then(D=>{
   const core=D.core,Q=core.filter(r=>r.qual),lg=Object.fromEntries(D.league.map(r=>[r.scope,r]));
   const byName=Object.fromEntries(core.map(r=>[r.name,r]));
   $('h-games').textContent=lg.All.G.toLocaleString();
-  $('w-hr').textContent=D.runs.weights.HR.toFixed(2);$('w-1b').textContent=D.runs.weights['1B'].toFixed(2);
+  $('w-hr').textContent=D.runs.weights.HR.toFixed(2);$('w-hr2').textContent=(D.runs.weights.HR/D.runs.scale).toFixed(2)+' runs';$('w-1b').textContent=D.runs.weights['1B'].toFixed(2);
   $('compN').textContent=D.runs.complete_games+' of '+lg.All.G;$('auc').textContent=D.ap.lg.oaa_auc.toFixed(2);$('avgEx').textContent=D.runs.avg_excite.toFixed(1);
   // 01 standings
   const seg=$('seasonSeg');
@@ -309,7 +315,7 @@ fetch('data/data.json').then(r=>r.json()).then(D=>{
     {k:'AVG',l:'AVG',f:'avg',c:'g'},{k:'OBP',l:'OBP',f:'avg'},{k:'SLG',l:'SLG',f:'avg'},{k:'OPS',l:'OPS',f:'avg'},{k:'OPSp',l:'OPS+',f:'int'},{k:'HR',l:'HR',f:'int'},{k:'Kpct',l:'K %',f:'pct'},
     {k:'ERA',l:'ERA',f:'d2',c:'g'},{k:'WHIP',l:'WHIP',f:'d2'},{k:'pKpct',l:'K % (pitching)',f:'pct'}],{sort:'G',dim:r=>!r.qual});
   // 02 value
-  bars($('wrcBars'),Q,'wRCp','int',100);bars($('re24pBars'),Q,'RE24_pit','s1',0);bars($('re24bBars'),Q,'RE24','s1',0);
+  bars($('wrcBars'),Q,'wRCp','int',100);bars($('re24pBars'),Q,'RE24_pit','s1',0);bars($('re24bBars'),Q,'RE24','s1',0);bars($('xrpBars'),Q,'XR_pit','s1',0);bars($('xrbBars'),Q,'XR','s1',0);
   // 03 clutch
   bars($('wpaBars'),Q,'WPA','s1',0);
   const cb=D.runs.comebacks[0],wo=[...Q].sort((a,b)=>b.walkoffs-a.walkoffs)[0];
@@ -318,7 +324,7 @@ fetch('data/data.json').then(r=>r.json()).then(D=>{
   table($('playsTable'),D.runs.plays.slice(0,10),[{k:'batter',l:'Batter'},{k:'play',l:'Play',c:'t'},{k:'pitcher',l:'Pitcher'},{k:'situation',l:'Situation',c:'t'},{k:'season',l:'Season'},{k:'date',l:'Date'},{k:'wpa_pct',l:'Win prob. swing (pts)',r:r=>(r.wpa_pct>0?'+':'')+r.wpa_pct.toFixed(1)}]);
   table($('cbTable'),D.runs.comebacks.slice(0,8),[{k:'winner',l:'Winner'},{k:'loser',l:'Over'},{k:'deficit',l:'Down by',f:'int'},{k:'score',l:'Final'},{k:'season',l:'Season'}]);
   table($('exTable'),D.runs.exciting.slice(0,8),[{k:'winner',l:'Winner'},{k:'loser',l:'Over'},{k:'score',l:'Final'},{k:'inn',l:'Inn',f:'int'},{k:'lead_changes',l:'Lead changes',f:'int'},{k:'excite',l:'Excite',f:'d1'},{k:'season',l:'Season'}]);
-  table($('rvTable'),Q,[{k:'name',l:'Player'},{k:'wOBA',l:'wOBA',f:'avg'},{k:'wRCp',l:'wRC+',f:'int'},{k:'RE24',l:'RE24 bat',f:'s1'},{k:'RE24_pit',l:'RE24 pitch',f:'s1'},{k:'WPA_bat',l:'WPA bat',f:'s1',c:'g'},{k:'WPA_pit',l:'WPA pitch',f:'s1'},{k:'LC_PA',l:'Late & close PA',f:'int',c:'g'},{k:'LC_OPS',l:'Late & close OPS',f:'avg'},{k:'OPS_pbp',l:'OPS (logged)',f:'avg'},{k:'walkoffs',l:'Walk-offs',f:'int'},{k:'comebacks',l:'Wins after trailing 3+',f:'int'}],{sort:'WPA_bat'});
+  table($('rvTable'),Q,[{k:'name',l:'Player'},{k:'wOBA',l:'wOBA',f:'avg'},{k:'wRCp',l:'wRC+',f:'int'},{k:'RE24',l:'RE24 bat',f:'s1'},{k:'RE24_pit',l:'RE24 pitch',f:'s1'},{k:'XR',l:'xRuns bat',f:'s1'},{k:'XR_pit',l:'xRuns pitch',f:'s1'},{k:'WPA_bat',l:'WPA bat',f:'s1',c:'g'},{k:'WPA_pit',l:'WPA pitch',f:'s1'},{k:'LC_PA',l:'Late & close PA',f:'int',c:'g'},{k:'LC_OPS',l:'Late & close OPS',f:'avg'},{k:'OPS_pbp',l:'OPS (logged)',f:'avg'},{k:'walkoffs',l:'Walk-offs',f:'int'},{k:'comebacks',l:'Wins after trailing 3+',f:'int'}],{sort:'WPA_bat'});
   // 04 approach
   table($('apTable'),Q,[{k:'name',l:'Player'},{k:'chase',l:'Chase',f:'pct'},{k:'whiff',l:'Whiff',f:'pct'},{k:'zcontact',l:'Contact on strikes',f:'pct'},{k:'take_strike',l:'Strikes taken',f:'pct'},{k:'fp_swing',l:'First-pitch swing',f:'pct'},{k:'preK_take_ball',l:'Balls taken, 0–1 strikes',f:'pct'},{k:'twoK_take_ball',l:'Balls taken, 2 strikes',f:'pct'},
     {k:'perfect',l:'Perfect',f:'pct',c:'g'},{k:'nice',l:'Nice',f:'pct'},{k:'sour',l:'Sour',f:'pct'},{k:'hit_on_contact',l:'Hit rate on fair contact',f:'pct'},{k:'charge_share',l:'Charge share of swings',f:'pct'},{k:'slap_share',l:'Slap share',f:'pct'}],{sort:'chase',dir:1});
