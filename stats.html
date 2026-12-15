@@ -187,7 +187,7 @@ fetch('data/stats.json').then(r=>r.json()).then(D=>{
   $('leadPit').innerHTML=[card('ERA','ERA','d2',{q:'qp',asc:1,note:`Qualified · per ${D.innings} innings`}),card('WHIP','WHIP','d2',{q:'qp',asc:1}),card('Strikeouts','K','int',{h:'K'}),
     card('Innings pitched','IP','ip',{h:'IP'}),card('Wins','W','int',{h:'W'}),card('Strikeouts per inning','KIP','d2',{q:'qp',h:'K/IP'}),
     card('Opponent average','OAVG','avg',{q:'qp',asc:1,h:'Opp AVG'}),card('ERA-','ERAm','int',{q:'qp',asc:1,note:'Qualified · 100 = league average, lower is better'})].join('');
-  $('leadFld').innerHTML=[card('Diving plays','Dives','int',{h:'Dives',note:'Dives and sliding catches'}),card('Outs on diving plays','DiveOuts','int',{h:'Outs'}),card('Wall jumps','WallJumps','int',{h:'Wall jumps'})].join('');
+  $('leadFld').innerHTML=[card('Outs recorded','FldOuts','int',{h:'Outs',note:'Fielding outs credited in the box score (strikeouts not included)'}),card('Big plays','BigPlays','int',{h:'Big plays',note:"The game's own count: mostly outs on dives and wall jumps"}),card('Wall jumps','WallJumps','int',{h:'Wall jumps'})].join('');
   // full table
   const base=[{k:'char',l:'Character',c:'t'},{k:'owner',l:'Owner',c:'t'},{k:'gp',l:'GP',f:'int'}];
   const V={
@@ -197,8 +197,8 @@ fetch('data/stats.json').then(r=>r.json()).then(D=>{
     Pitching:[...base,{k:'App',l:'App',f:'int'},{k:'IP',l:'IP',f:'ip'},{k:'BF',l:'BF',f:'int'},{k:'W',l:'W',f:'int'},{k:'L',l:'L',f:'int'},{k:'ER',l:'ER',f:'int'},{k:'K',l:'K',f:'int'},{k:'OBB',l:'Op. BB',f:'int'},{k:'OH',l:'Op. H',f:'int'},{k:'OHR',l:'Op. HR',f:'int'},
       {k:'P',l:'Pitches',f:'int'},{k:'StarP',l:'Star P',f:'int'},{k:'ERA',l:'ERA',f:'d2'},{k:'ERAm',l:'ERA-',f:'int'},{k:'WHIP',l:'WHIP',f:'d2'},{k:'OAVG',l:'Opp AVG',f:'avg'},
       {k:'KBB',l:'K/BB',f:'d2'},{k:'PK',l:'P/K',f:'d1'},{k:'PIP',l:'P/IP',f:'d1'},{k:'KIP',l:'K/IP',f:'d2'}],
-    Fielding:[...base,{k:'Dives',l:'Diving plays',f:'int'},{k:'DiveOuts',l:'Outs on dives',f:'int'},{k:'WallJumps',l:'Wall jumps',f:'int'},{k:'JumpCatches',l:'Jump catches',f:'int'}]};
-  const SORT={Batting:'OPS',Pitching:'IP',Fielding:'Dives'};
+    Fielding:[...base,{k:'FldOuts',l:'Outs recorded',f:'int'},{k:'BigPlays',l:'Big plays',f:'int'},{k:'WallJumps',l:'Wall jumps',f:'int'},{k:'JumpCatches',l:'Jump catches',f:'int'}]};
+  const SORT={Batting:'OPS',Pitching:'IP',Fielding:'FldOuts'};
   let view='Batting',sortK='OPS',asc=false;
   const own=[...new Set(R.map(r=>r.owner))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
   $('own').innerHTML+=own.map(o=>`<option>${esc(o)}</option>`).join('');
@@ -219,8 +219,8 @@ fetch('data/stats.json').then(r=>r.json()).then(D=>{
     `PA = AB + BB + HBP + SF. OBP = (H + BB + HBP) / PA. OPS+ = 100 × (OBP / league OBP + SLG / league SLG − 1). ISO = SLG − AVG.`,
     `ERA and ERA- are per ${D.innings} innings, the length of an NNL game. ERA- = 100 × ERA / league ERA. WHIP and Op. BB count hit batters with walks.`,
     `Wins and losses: the go-ahead run that the winner never gave back decides it. The win goes to the winner's pitcher of record at that moment, the loss to the pitcher who gave it up. There is no five-inning rule for starters.`,
-    `Runs scored, diving plays and wall jumps come from each game's play-by-play log, so a game whose log was cut off can miss a few (${D.games-D.complete} of ${D.games} games). A runner who crosses the plate on the play that makes the third out does not score.`,
-    `Diving plays count dives and sliding catches (the game logs them the same way). Outs on diving plays are dives where the play recorded an out.`,
+    `Outs recorded are the fielding outs the box score credits to each fielder, so strikeouts aren't included. Runs scored, wall jumps and jump catches come from each game's play-by-play log, so a game whose log was cut off can miss a few (${D.games-D.complete} of ${D.games} games). A runner who crosses the plate on the play that makes the third out does not score.`,
+    `Big plays is the box score's own count. In Season 10 it matches outs on dives plus outs on wall jumps for 94% of character games.`,
     `Rate leaders: hitters need ${PAQ} PA per team game, pitchers 2 innings per series (1 per team game). Counting stats have no minimum.`
   ].map(s=>`<li>${s}</li>`).join('');
 }).catch(e=>{$('lede').textContent='The stats file did not load. Reload the page to try again.';console.error(e)});
