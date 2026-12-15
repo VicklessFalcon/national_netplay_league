@@ -165,8 +165,8 @@ const F={int:v=>v==null?'–':Math.round(v).toLocaleString(),avg:v=>v==null?'–
 fetch('data/stats.json').then(r=>r.json()).then(D=>{
   const S=D.season.slice(1),R=D.rows,lg=D.league;
   const fmtDate=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-  // qualifiers: 1.5 PA per team game (Alex's sheet used 20 PA) and 2 IP per series = 1 IP per team game (his rule)
-  const PAQ=1.5,IPQ=1,TGv=Object.values(D.team_games).sort((a,b)=>a-b),mt=TGv[Math.floor(TGv.length/2)];
+  // qualifiers: 2.5 PA per team game (Alex chose Dec 15; everyday lineup) and 2 IP per series = 1 IP per team game (his rule)
+  const PAQ=2.5,IPQ=1,TGv=Object.values(D.team_games).sort((a,b)=>a-b),mt=TGv[Math.floor(TGv.length/2)];
   R.forEach(r=>{r.qb=r.PA>=PAQ*r.tg;r.qp=r.IP>=IPQ*r.tg-1e-6});
   $('kick').textContent=`Season ${S} · in progress · games through ${fmtDate(D.last)}`;
   $('lede').innerHTML=`<b>${D.games}</b> official games from ${fmtDate(D.first)} to ${fmtDate(D.last)}. League batting line <b>${F.avg(lg.AVG)}/${F.avg(lg.OBP)}/${F.avg(lg.SLG)}</b>, league ERA <b>${F.d2(lg.ERA)}</b> per ${D.innings} innings.`;
