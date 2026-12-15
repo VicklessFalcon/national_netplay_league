@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NNL Season 10 Stats</title>
+<meta name="claude:search" content="Season 10 stats for the NNL, a Mario Superstar Baseball netplay league: league leaders in hitting, pitching and fielding, then a sortable table of every player's character season with the league's own spreadsheet columns. Styled in the league's blue and yellow with its crest.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap">
+<link rel="icon" href="img/nnl-flag.png">
+<style>
+/* VOICE: a league stat sheet, numbers first. IDEA: the NNL's leaders board, same crest band and cards as the recap.
+   LAYOUT: hero, leader cards in a grid (one card per category, top 10), then the full sortable table. */
+:root{color-scheme:light dark;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--cond:"Lalezar","Arial Black",sans-serif;
+  --blue:#00B3FF;--yel:#F8F404;
+  --fg:light-dark(#111111,#eef3f6);--mut:light-dark(#5f5a4e,#9fb3c0);--panel:light-dark(#ffffff,#122431);--bg:light-dark(#fff8e7,#0b1823);
+  --line:light-dark(#e8dfc6,#233847);--grid:light-dark(#efe8d4,#1d3040);--ok:light-dark(#1f8a4c,#4ade80);--bad:light-dark(#c2410c,#fb923c);
+  --c0:#00B3FF;--c1:#e8743b;--c2:#19a979;--c3:#c9a227;--r:10px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans);padding:0 16px 56px;overflow-x:clip}
+nav{max-width:960px;margin:0 auto;padding:10px 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13.5px;border-bottom:1px solid var(--line)}
+nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--fg)}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+.rw{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+.hero{margin:0 calc(50% - 50vw);padding:28px max(16px,calc(50vw - 480px)) 26px;background:var(--blue);border-bottom:8px solid var(--yel);box-shadow:0 2px 0 #111;color:#111;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center}
+.hero img{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.hero .kick{color:#111;opacity:.8}.hero .lede{color:#111}.hero .lede b{color:#111}
+@media(max-width:640px){.hero{grid-template-columns:1fr;gap:14px}.hero img{max-width:220px}}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--cond);font-size:20px;color:var(--fg);text-decoration:none;margin-right:6px}.brand img{height:30px;width:auto}
+.kick{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0}
+h1{font-family:var(--cond);font-weight:400;font-size:clamp(36px,7vw,60px);line-height:1.05;margin:6px 0 12px;text-wrap:balance}
+.lede{font-size:19px;line-height:1.45;color:var(--mut);margin:0;max-width:40em}
+.lede b,.p b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+section{display:flex;flex-direction:column;gap:12px}
+.num{align-self:flex-start;font-size:12px;font-weight:700;color:#111;background:var(--yel);border:2px solid #111;border-radius:4px;padding:2px 8px;letter-spacing:.08em;text-transform:uppercase;margin:0}
+h2{font-family:var(--cond);font-weight:400;font-size:31px;margin:0;line-height:1.15;padding-top:4px;text-wrap:balance}
+.p{margin:0;line-height:1.6;max-width:46em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.sub{font-size:14.5px;font-weight:600;margin:0 0 8px}
+.note{margin:8px 0 0;font-size:12.5px;color:var(--mut);line-height:1.45}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+.tv{display:block;font-family:var(--cond);font-weight:400;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.15}
+.tl{display:block;font-size:12.5px;color:var(--mut);margin-top:4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th{text-align:right;font-weight:600;color:var(--mut);font-size:12px;padding:6px;border-bottom:1px solid var(--line);vertical-align:bottom;line-height:1.25;cursor:pointer;user-select:none}
+th[aria-sort]::after{content:" ▾";font-size:10px}th[aria-sort=ascending]::after{content:" ▴"}
+td{text-align:right;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.t,th.t{text-align:left;white-space:normal}
+tr.dim td{color:var(--mut)}
+svg.tro{width:14px;height:14px;fill:var(--yel);stroke:#111;stroke-width:1;vertical-align:-1px;margin-left:4px}.aw{white-space:nowrap}.awl{font-size:11px;color:var(--mut);margin-left:3px}
+td.up,span.up{color:var(--ok);font-weight:600}td.dn{color:var(--bad);font-weight:600}
+.g{border-left:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.seg button{font:inherit;font-size:13px;min-height:34px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#111;border-color:#111;font-weight:700}
+button:focus-visible,select:focus-visible{outline:2px solid var(--c0);outline-offset:2px}
+.bars{display:flex;flex-direction:column;gap:3px}
+.br{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr) 62px;align-items:center;gap:8px;font-size:13px}
+.br .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .tr{position:relative;height:16px}
+.br .ax{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--mut);opacity:.5}
+.br .fl{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.stk{display:flex;height:16px;gap:2px}.stk i{display:block;height:100%}
+.stk i:first-child{border-radius:3px 0 0 3px}.stk i:last-child{border-radius:0 3px 3px 0}
+.hm td,.hm th{text-align:center;font-size:12px;padding:5px 3px}
+.hm th{font-size:11px;white-space:normal;line-height:1.15;cursor:default}
+.hm td:first-child,.hm th:first-child{text-align:left}
+.tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.15);border-radius:6px;padding:6px 8px;font-size:12.5px;z-index:9;display:none;white-space:nowrap}
+.pick{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.pick label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);color:var(--fg);min-width:220px}
+.pname{font-family:var(--cond);font-weight:400;font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.cats h3{font-family:var(--cond);font-weight:400;font-size:22px;margin:0 0 6px}
+.mr{display:grid;grid-template-columns:minmax(110px,1.5fr) 66px minmax(60px,1.4fr) 58px;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.mr:last-child{border-bottom:0}
+.mr .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.mr .trk{position:relative;height:9px;border-radius:5px;background:var(--grid)}
+.mr .fl{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.mr .rk{text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}
+.best{margin:0;padding-left:1.2em;line-height:1.6}
+.foot{font-size:12.5px;color:var(--mut);line-height:1.6}.foot summary{color:var(--fg);cursor:pointer}.foot ul{padding-left:1.2em}
+@media(max-width:600px){table{font-size:12.5px}.br{grid-template-columns:84px minmax(0,1fr) 54px}h2{font-size:26px}.lede{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.fl,.stk i{transition:width .3s}}
+
+.hero.sm{grid-template-columns:minmax(0,150px) minmax(0,1fr)}
+@media(max-width:640px){.hero.sm img{max-width:120px}}
+.lead{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.lead .card{padding:12px 14px}
+.lead h3{font-family:var(--cond);font-weight:400;font-size:21px;margin:0;line-height:1.2}
+.lead .q{font-size:11.5px;color:var(--mut);margin:0 0 6px}
+.lead table{font-size:13px}.lead th{cursor:default}.lead td,.lead th{padding:4px 5px}
+.lead td.rk{color:var(--mut);width:22px}
+.lead tr.top td{font-weight:700}.lead td.v{font-weight:600}
+.lead td.o{color:var(--mut);font-size:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:0 0 10px}
+.ctl label{font-size:12.5px;color:var(--mut)}.ctl label.ck{display:flex;gap:6px;align-items:center;color:var(--fg);font-size:14px;min-height:44px}
+.ctl select{min-width:180px}
+#full th{white-space:nowrap}
+#full td.t{white-space:nowrap}
+</style>
+</head>
+<body>
+<nav aria-label="Pages"><a class="brand" href="index.html"><img src="img/nnl-flag.png" alt="">NNL</a><a href="index.html">League recap</a><a href="index.html#report">Player reports</a><a href="#leaders" style="color:var(--fg);font-weight:600">Season 10 stats</a><a href="#leaders">Leaders</a><a href="#all">All stats</a><a href="#notes">How it's counted</a></nav>
+<div class="rw">
+
+<header class="hero sm" id="top">
+  <img src="img/nnl-logo.png" alt="National Netplay League logo">
+  <div>
+  <p class="kick" id="kick">Season 10 · in progress</p>
+  <h1>Season 10 stats</h1>
+  <p class="lede" id="lede">Loading…</p>
+  </div>
+</header>
+
+<section id="leaders">
+  <p class="num">01 · League leaders</p>
+  <h2>Hitting</h2>
+  <p class="p" id="qualB"></p>
+  <div class="lead" id="leadBat"></div>
+  <h2>Pitching</h2>
+  <p class="p" id="qualP"></p>
+  <div class="lead" id="leadPit"></div>
+  <h2>Fielding</h2>
+  <div class="lead" id="leadFld"></div>
+</section>
+
+<section id="all">
+  <p class="num">02 · All stats</p>
+  <h2>Every character season</h2>
+  <p class="p">One row per player's character: a duplicate is numbered by batting order in each game (Character-1 bats first, Character-2 second). Click a column to sort.</p>
+  <div class="card">
+    <div class="ctl">
+      <div class="seg" id="viewSeg" role="group" aria-label="Stat group" style="margin:0"></div>
+      <div><label for="own">Owner</label><br><select id="own"><option value="">All owners</option></select></div>
+      <label class="ck"><input type="checkbox" id="qonly"> Qualified only</label>
+    </div>
+    <div class="scroll"><table id="full"></table></div>
+    <p class="note" id="fullNote"></p>
+  </div>
+</section>
+
+<section id="notes">
+  <p class="num">03 · How it's counted</p>
+  <div class="card foot">
+  <ul id="notesList"></ul>
+  </div>
+</section>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F={int:v=>v==null?'–':Math.round(v).toLocaleString(),avg:v=>v==null?'–':(v<1&&v>=0?v.toFixed(3).replace(/^0/,''):v.toFixed(3)),
+  d2:v=>v==null?'–':v.toFixed(2),d1:v=>v==null?'–':v.toFixed(1),ip:v=>v==null?'–':(Math.round(v*10)/10).toFixed(1)};
+fetch('data/stats.json').then(r=>r.json()).then(D=>{
+  const S=D.season.slice(1),R=D.rows,lg=D.league;
+  const fmtDate=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+  // qualifiers: 1.5 PA per team game (Alex's sheet used 20 PA) and 2 IP per series = 1 IP per team game (his rule)
+  const PAQ=1.5,IPQ=1,TGv=Object.values(D.team_games).sort((a,b)=>a-b),mt=TGv[Math.floor(TGv.length/2)];
+  R.forEach(r=>{r.qb=r.PA>=PAQ*r.tg;r.qp=r.IP>=IPQ*r.tg-1e-6});
+  $('kick').textContent=`Season ${S} · in progress · games through ${fmtDate(D.last)}`;
+  $('lede').innerHTML=`<b>${D.games}</b> official games from ${fmtDate(D.first)} to ${fmtDate(D.last)}. League batting line <b>${F.avg(lg.AVG)}/${F.avg(lg.OBP)}/${F.avg(lg.SLG)}</b>, league ERA <b>${F.d2(lg.ERA)}</b> per ${D.innings} innings.`;
+  $('qualB').innerHTML=`Rate leaders need <b>${PAQ} plate appearances per team game</b> (about ${Math.round(PAQ*mt)} PA for a team with ${mt} games so far).`;
+  $('qualP').innerHTML=`Rate leaders need <b>2 innings per series</b> (${IPQ} inning per team game).`;
+  // leader cards
+  const card=(t,k,fmt,o={})=>{let rs=R.filter(r=>r[k]!=null&&(!o.q||r[o.q])&&(o.min==null||r[k]>=o.min));
+    rs.sort((a,b)=>o.asc?a[k]-b[k]:b[k]-a[k]);
+    // rank with ties, show ties at 10
+    let out=[],rank=0,prev=null;rs.forEach((r,i)=>{if(r[k]!==prev){rank=i+1;prev=r[k]}if(rank<=10)out.push([rank,r])});
+    if(out.length>14)out=out.filter(([n])=>n<10).concat([[10,null,out.filter(([n])=>n===10).length]]);
+    const rows=out.map(([n,r,c])=>r?`<tr class="${n===1?'top':''}"><td class="rk">${n}</td><td class="v">${F[fmt](r[k])}</td><td class="t">${esc(r.char)}</td><td class="o t">${esc(r.owner)}</td></tr>`
+      :`<tr><td class="rk">10</td><td class="v" colspan="3" style="font-weight:400;color:var(--mut)">${c} tied</td></tr>`).join('');
+    return `<div class="card"><h3>${t}</h3><p class="q">${o.note||(o.q?'Qualified':'All')}</p><table><thead><tr><th>#</th><th>${o.h||t}</th><th class="t">Character</th><th class="t">Owner</th></tr></thead><tbody>${rows}</tbody></table></div>`};
+  $('leadBat').innerHTML=[card('Batting average','AVG','avg',{q:'qb',h:'AVG'}),card('On-base %','OBP','avg',{q:'qb',h:'OBP'}),card('Slugging %','SLG','avg',{q:'qb',h:'SLG'}),
+    card('OPS','OPS','avg',{q:'qb'}),card('OPS+','OPSp','int',{q:'qb',note:'Qualified · 100 = league average'}),card('Home runs','HR','int',{h:'HR'}),card('Runs batted in','RBI','int',{h:'RBI'}),
+    card('Hits','H','int',{h:'H'}),card('Extra-base hits','XBH','int',{h:'XBH'}),card('Total bases','TB','int',{h:'TB'}),card('Runs','R','int',{h:'R'}),card('Walks','BB','int',{h:'BB'})].join('');
+  $('leadPit').innerHTML=[card('ERA','ERA','d2',{q:'qp',asc:1,note:`Qualified · per ${D.innings} innings`}),card('WHIP','WHIP','d2',{q:'qp',asc:1}),card('Strikeouts','K','int',{h:'K'}),
+    card('Innings pitched','IP','ip',{h:'IP'}),card('Wins','W','int',{h:'W'}),card('Strikeouts per inning','KIP','d2',{q:'qp',h:'K/IP'}),
+    card('Opponent average','OAVG','avg',{q:'qp',asc:1,h:'Opp AVG'}),card('ERA-','ERAm','int',{q:'qp',asc:1,note:'Qualified · 100 = league average, lower is better'})].join('');
+  $('leadFld').innerHTML=[card('Diving plays','Dives','int',{h:'Dives',note:'Dives and sliding catches'}),card('Outs on diving plays','DiveOuts','int',{h:'Outs'}),card('Wall jumps','WallJumps','int',{h:'Wall jumps'})].join('');
+  // full table
+  const base=[{k:'char',l:'Character',c:'t'},{k:'owner',l:'Owner',c:'t'},{k:'gp',l:'GP',f:'int'}];
+  const V={
+    Batting:[...base,{k:'PA',l:'PA',f:'int'},{k:'AB',l:'AB',f:'int'},{k:'H',l:'H',f:'int'},{k:'S',l:'1B',f:'int'},{k:'D',l:'2B',f:'int'},{k:'T',l:'3B',f:'int'},{k:'HR',l:'HR',f:'int'},
+      {k:'TB',l:'TB',f:'int'},{k:'RBI',l:'RBI',f:'int'},{k:'R',l:'R',f:'int'},{k:'BB',l:'BB',f:'int'},{k:'HBP',l:'HBP',f:'int'},{k:'SF',l:'SF',f:'int'},{k:'SO',l:'K',f:'int'},{k:'SB',l:'SB',f:'int'},
+      {k:'AVG',l:'AVG',f:'avg'},{k:'OBP',l:'OBP',f:'avg'},{k:'SLG',l:'SLG',f:'avg'},{k:'OPS',l:'OPS',f:'avg'},{k:'OPSp',l:'OPS+',f:'int'},{k:'ISO',l:'ISO',f:'avg'}],
+    Pitching:[...base,{k:'App',l:'App',f:'int'},{k:'IP',l:'IP',f:'ip'},{k:'BF',l:'BF',f:'int'},{k:'W',l:'W',f:'int'},{k:'L',l:'L',f:'int'},{k:'ER',l:'ER',f:'int'},{k:'K',l:'K',f:'int'},{k:'OBB',l:'Op. BB',f:'int'},{k:'OH',l:'Op. H',f:'int'},{k:'OHR',l:'Op. HR',f:'int'},
+      {k:'P',l:'Pitches',f:'int'},{k:'StarP',l:'Star P',f:'int'},{k:'ERA',l:'ERA',f:'d2'},{k:'ERAm',l:'ERA-',f:'int'},{k:'WHIP',l:'WHIP',f:'d2'},{k:'OAVG',l:'Opp AVG',f:'avg'},
+      {k:'KBB',l:'K/BB',f:'d2'},{k:'PK',l:'P/K',f:'d1'},{k:'PIP',l:'P/IP',f:'d1'},{k:'KIP',l:'K/IP',f:'d2'}],
+    Fielding:[...base,{k:'Dives',l:'Diving plays',f:'int'},{k:'DiveOuts',l:'Outs on dives',f:'int'},{k:'WallJumps',l:'Wall jumps',f:'int'},{k:'JumpCatches',l:'Jump catches',f:'int'}]};
+  const SORT={Batting:'OPS',Pitching:'IP',Fielding:'Dives'};
+  let view='Batting',sortK='OPS',asc=false;
+  const own=[...new Set(R.map(r=>r.owner))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
+  $('own').innerHTML+=own.map(o=>`<option>${esc(o)}</option>`).join('');
+  $('viewSeg').innerHTML=Object.keys(V).map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');
+  const draw=()=>{$('viewSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+    const cols=V[view],o=$('own').value,qo=$('qonly').checked,qk=view==='Pitching'?'qp':'qb';
+    let rs=R.filter(r=>(!o||r.owner===o)&&(!qo||view==='Fielding'||r[qk])&&(view!=='Pitching'||r.IP>0));
+    const sk=sortK;rs.sort((a,b)=>{const x=a[sk],y=b[sk];if(x==null)return 1;if(y==null)return -1;return typeof x==='string'?(asc?1:-1)*x.localeCompare(y):(asc?x-y:y-x)});
+    $('full').innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c.c||''}" data-k="${c.k}"${c.k===sk?` aria-sort="${asc?'ascending':'descending'}"`:''}>${c.l}</th>`).join('')}</tr></thead><tbody>`+
+      rs.map(r=>`<tr class="${(view!=='Fielding'&&!r[qk])?'dim':''}">${cols.map(c=>`<td class="${c.c||''}">${c.f?F[c.f](r[c.k]):esc(r[c.k])}</td>`).join('')}</tr>`).join('')+'</tbody>';
+    $('full').querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k===sortK)asc=!asc;else{sortK=k;asc=['char','owner','ERA','ERAm','WHIP','OAVG','PK','PIP'].includes(k)}draw()});
+    $('fullNote').textContent=`${rs.length} rows. `+(view==='Fielding'?'':`Gray rows are below the ${view==='Pitching'?'innings':'plate appearance'} qualifier.`)};
+  $('viewSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.v;sortK=SORT[view];asc=false;draw()});
+  $('own').onchange=draw;$('qonly').onchange=draw;draw();
+  $('notesList').innerHTML=[
+    `Official Season ${S} games only (tag set ${D.tag_set}); data from the Rio database pulled ${fmtDate(D.pulled)}. Training games are left out.`,
+    `Bowser batting right-handed is his own character, Bowser R, as on the league's rosters.`,
+    `PA = AB + BB + HBP + SF. OBP = (H + BB + HBP) / PA. OPS+ = 100 × (OBP / league OBP + SLG / league SLG − 1). ISO = SLG − AVG.`,
+    `ERA and ERA- are per ${D.innings} innings, the length of an NNL game. ERA- = 100 × ERA / league ERA. WHIP and Op. BB count hit batters with walks.`,
+    `Wins and losses: the go-ahead run that the winner never gave back decides it. The win goes to the winner's pitcher of record at that moment, the loss to the pitcher who gave it up. There is no five-inning rule for starters.`,
+    `Runs scored, diving plays and wall jumps come from each game's play-by-play log, so a game whose log was cut off can miss a few (${D.games-D.complete} of ${D.games} games). A runner who crosses the plate on the play that makes the third out does not score.`,
+    `Diving plays count dives and sliding catches (the game logs them the same way). Outs on diving plays are dives where the play recorded an out.`,
+    `Rate leaders: hitters need ${PAQ} PA per team game, pitchers 2 innings per series (1 per team game). Counting stats have no minimum.`
+  ].map(s=>`<li>${s}</li>`).join('');
+}).catch(e=>{$('lede').textContent='The stats file did not load. Reload the page to try again.';console.error(e)});
+</script>
+</body>
+</html>
