@@ -43,7 +43,7 @@ sql("""create or replace temp table dec as select w_id cgs_id, 1 w, 0 l from wl 
 
 A = q("""select b2.user owner, b2.label, b2.ch char,
  count(distinct b2.game_id) gp, sum(at_bats) ab, sum(hits) h, sum(singles) s1, sum(doubles) d2, sum(triples) d3, sum(homeruns) hr,
- sum(rbi) rbi, sum(walks_bb) bb, sum(walks_hit) hbp, sum(sac_flys) sf, sum(strikeouts) so, sum(bases_stolen) sb, sum(star_hits) star_hits,
+ sum(rbi) rbi, sum(walks_bb) bb, sum(walks_hit) hbp, sum(sac_flys) sf, sum(strikeouts) so, sum(bases_stolen) sb, sum(star_hits) star_hits, sum(big_plays) big_plays, sum(outs_at_p+outs_at_c+outs_at_1b+outs_at_2b+outs_at_3b+outs_at_ss+outs_at_lf+outs_at_cf+outs_at_rf) fld_outs,
  coalesce(sum(rs.r),0) r,
  sum((outs_pitched>0 or batters_faced>0)::int) app, sum(batters_faced) bf, sum(outs_pitched) outs, sum(earned_runs) er, sum(runs_allowed) ra,
  sum(strikeouts_pitched) k, sum(batters_walked) obb, sum(batters_hit) ohbp, sum(hits_allowed) oh, sum(homeruns_allowed) ohr,
@@ -87,7 +87,7 @@ for _, x in A.iterrows():
         KBB=x.k / (x.obb + x.ohbp) if ip and (x.obb + x.ohbp) else None,
         PK=x.p / x.k if x.k else None, PIP=x.p / ip if ip else None, KIP=x.k / ip if ip else None,
         OAVG=x.oh / (x.bf - x.obb - x.ohbp) if ip and x.bf - x.obb - x.ohbp > 0 else None,
-        Dives=int(x.dives), DiveOuts=int(x.dive_outs), WallJumps=int(x.wall_jumps), JumpCatches=int(x.jump_catches)))
+        BigPlays=int(x.big_plays), FldOuts=int(x.fld_outs), Dives=int(x.dives), DiveOuts=int(x.dive_outs), WallJumps=int(x.wall_jumps), JumpCatches=int(x.jump_catches)))
 
 r6 = lambda v: None if v is None else round(float(v), 6)
 for r in rows:
