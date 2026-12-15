@@ -3,7 +3,8 @@
 League recap for the National Netplay League, a Mario Superstar Baseball netplay league on Project Rio (Superstars On, auction-drafted rosters with duplicate characters, MLB-style rules).
 
 - `index.html`: the recap page (standings, run value, clutch, approach, star swings, pitching, characters, greatest seasons and awards, stadiums, rivalries, fielding, season trends, training, player reports). Open it through a web server or GitHub Pages; it loads `data/data.json`.
-- `data/data.json`: everything the page shows, built by the analysis scripts.
+- `stats.html`: Season 10 stats page (league leaders and a sortable table of every character season, Alex's spreadsheet columns). Loads `data/stats.json`, built by `analysis/season_stats.py` (`python -I analysis/season_stats.py 233 S10`, reads the clean Rio layer).
+- `data/data.json`: everything the recap page shows, built by the analysis scripts.
 - `analysis/`: Python scripts that build the data from a Project Rio database Parquet export.
 
 ## Scope
