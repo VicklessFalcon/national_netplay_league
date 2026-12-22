@@ -24,7 +24,8 @@ def num(v):
 
 
 def action(s):
-    """Fielder Action text to database code: 0 none, 2 slide or dive, 3 wall jump."""
+    """Fielder Action (code or text) to database code: 0 none, 2 slide or dive, 3 wall jump."""
+    if type(s) is int: return s
     t = str(s).lower()
     if t == 'none': return 0
     if 'slid' in t or 'div' in t: return 2
@@ -32,8 +33,15 @@ def action(s):
     raise ValueError(f'unknown Fielder Action {s!r}')
 
 
+def when(v):
+    """Start date of a game: epoch seconds in a coded file, text in a decoded one."""
+    v = str(v)
+    if v.isdigit(): return dt.datetime.fromtimestamp(int(v), dt.timezone.utc).date()
+    return dt.datetime.strptime(' '.join(v.split()), '%a %b %d %H:%M:%S %Y').date()
+
+
 def read(path, n, users, chars):
-    """Read stat file number n. Returns (game row, box rows, event rows, runner rows, problems)."""
+    """Read stat file number n, coded or decoded. chars maps character ids and names to names. Returns (game row, box rows, event rows, runner rows, problems)."""
     d = json.load(open(path, encoding='utf-8')); bad = []
     gid = -n                                    # negative ids can't clash with database ids
     who = []
@@ -47,11 +55,12 @@ def read(path, n, users, chars):
     box = []
     for c in d['Character Game Stats'].values():
         t, r = num(c['Team']), num(c['RosterID']); D, O = c['Defensive Stats'], c['Offensive Stats']
-        if c['CharID'] not in chars: bad.append(f"unknown character {c['CharID']!r}")
+        name = chars.get(c['CharID'])
+        if name is None: bad.append(f"unknown character {c['CharID']!r}")
         outs = dict.fromkeys(POS, 0)
         for part in D['Outs Per Position']:
             for p, v in part.items(): outs[p] += num(v)
-        box.append(dict(cgs_id=ident[t, r], game_id=gid, team_id=t, roster_loc=r, char=c['CharID'], user=who[t], lefty_bat=c['Batting Hand'] == 'Left',
+        box.append(dict(cgs_id=ident[t, r], game_id=gid, team_id=t, roster_loc=r, char=name, user=who[t], lefty_bat=c['Batting Hand'] in (1, 'Left'),
                         **{k: num(D[v]) for k, v in BOX_DEF.items()}, **{k: num(O[v]) for k, v in BOX_OFF.items()},
                         **{f'outs_at_{p.lower()}': v for p, v in outs.items()}))
     if sorted((b['team_id'], b['roster_loc']) for b in box) != sorted(ident): bad.append('the box score does not have 9 characters on each team')
@@ -74,7 +83,7 @@ def read(path, n, users, chars):
 
     # The box score, play log and final score have to agree, or one of the merged parts was dropped or counted twice.
     # Real games are off by a run or two at times (about 1.5% of NNL games for runs allowed), so those checks allow 2.
-    HIT = ('Single', 'Double', 'Triple', 'HR')
+    HIT = ('Single', 'Double', 'Triple', 'HR', 7, 8, 9, 10)
     log_hits = [sum(num(e['Half Inning']) == t and e['Result of AB'] in HIT for e in d['Events']) for t in (0, 1)]
     team_of = {x['cgs_id']: x['team_id'] for x in box}; log_runs = [0, 0]
     for r in run:
@@ -90,8 +99,7 @@ def read(path, n, users, chars):
         if s(mine, 'hits') != s(theirs, 'hits_allowed'): bad.append(f"{side} has {s(mine, 'hits')} hits but opposing pitchers allowed {s(theirs, 'hits_allowed')}")
         if s(mine, 'strikeouts') != s(theirs, 'strikeouts_pitched'): bad.append(f"{side} struck out {s(mine, 'strikeouts')} times but opposing pitchers have {s(theirs, 'strikeouts_pitched')}")
 
-    when = dt.datetime.strptime(' '.join(str(d['Date - Start']).split()), '%a %b %d %H:%M:%S %Y')
-    game = dict(game_id=gid, date=when.date(), away=who[0], home=who[1], away_score=score[0], home_score=score[1],
+    game = dict(game_id=gid, date=when(d['Date - Start']), away=who[0], home=who[1], away_score=score[0], home_score=score[1],
                 winner=who[0] if score[0] > score[1] else who[1] if score[1] > score[0] else None,
                 innings_played=num(d['Innings Played']), complete=not bad, tag=num(d['TagSetID']), replaces=[num(x) for x in d.get('Replaces', [])],
                 different=[num(x) for x in d.get('DifferentFrom', [])])
@@ -102,7 +110,7 @@ def add(rio, tag_set, paths):
     """Put the files' games into rio's games, box, events and runners views. Stops, changing nothing, if any file has a problem."""
     if not paths: return []
     users = {u.lower(): u for u in rio.q("select username from raw_rio_user where username is not null").username}
-    chars = set(rio.q("select name from raw_character").name)
+    chars = {k: x.name for x in rio.q("select char_id, name from raw_character").itertuples(index=False) for k in (int(x.char_id), x.name)}
     G, B, E, R, stop = [], [], [], [], []
     for n, p in enumerate(sorted(paths), 1):
         try:

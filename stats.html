@@ -214,7 +214,7 @@ fetch('data/stats.json').then(r=>r.json()).then(D=>{
   $('viewSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.v;sortK=SORT[view];asc=false;draw()});
   $('own').onchange=draw;$('qonly').onchange=draw;draw();
   $('notesList').innerHTML=[
-    `Official Season ${S} games only (tag set ${D.tag_set}); data from the Rio database pulled ${fmtDate(D.pulled)}. Training games are left out.`,
+    `Official Season ${S} games only (tag set ${D.tag_set}); data from the Rio database pulled ${fmtDate(D.pulled)}${D.merged&&D.merged.length?`, plus ${D.merged.length} crashed game${D.merged.length>1?'s':''} merged from Rio stat files (${D.merged.map(m=>`${m.away} ${m.away_score} at ${m.home} ${m.home_score}, ${fmtDate(m.date)}`).join('; ')})`:''}. Training games are left out.`,
     `Bowser batting right-handed is his own character, Bowser R, as on the league's rosters.`,
     `PA = AB + BB + HBP + SF. OBP = (H + BB + HBP) / PA. OPS+ = 100 × (OBP / league OBP + SLG / league SLG − 1). ISO = SLG − AVG.`,
     `ERA and ERA- are per ${D.innings} innings, the length of an NNL game. ERA- = 100 × ERA / league ERA. WHIP and Op. BB count hit batters with walks.`,

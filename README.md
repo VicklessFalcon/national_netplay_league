@@ -4,7 +4,8 @@ League recap for the National Netplay League, a Mario Superstar Baseball netplay
 
 - `index.html`: the recap page (standings, run value, clutch, approach, star swings, pitching, characters, greatest seasons and awards, stadiums, rivalries, fielding, season trends, training, player reports). Open it through a web server or GitHub Pages; it loads `data/data.json`.
 - `stats.html`: Season 10 stats page (league leaders and a sortable table of every character season, Alex's spreadsheet columns). Loads `data/stats.json`, built by `analysis/season_stats.py` (`python -I analysis/season_stats.py 233 S10`, reads the clean Rio layer).
-- `data/merged_games/<season>/`: Rio stat files (`.json`) for games the database doesn't have, such as a crashed game merged into one file. `season_stats.py` adds them to that season's stats page through `analysis/stat_files.py`, which refuses a file whose box score, play log and score don't agree, or that the database may already have. Check a file first with `python -I analysis/stat_files.py 233 file.json`. The recap page (`data.json`) doesn't include them yet.
+- `merge/`: merges a crashed game's two stat files into one (see `merge/README.md`).
+- `data/merged_games/<season>/`: merged games, one Rio stat file each. `season_stats.py` adds them to that season's stats page through `analysis/stat_files.py`, which refuses a file whose box score, play log and score don't agree, or that the database may already have. The recap page (`data.json`) doesn't include them yet.
 - `data/data.json`: everything the recap page shows, built by the analysis scripts.
 - `analysis/`: Python scripts that build the data from a Project Rio database Parquet export.
 
@@ -16,6 +17,13 @@ Champions: Season 7 has its own playoff mode; for other seasons the final is the
 - Duplicates: when a team rosters the same character twice, the one batting first in a game is Character-1, the second Character-2.
 - Bowser R: a right-handed Bowser is its own character ("Bowser R"); left-handed Bowser is the default "Bowser".
 - Rio 1.9.x games (most of Season 4) record batter, pitcher and fielder ids on the wrong team in the pitch logs; `base.py` remaps them by roster slot. Box scores are unaffected.
+
+## Add a crashed game
+```
+python merge/merge_rio.py crash.json resumed.json -o data/merged_games/S10/<name>.json --report merge/reports/<name>.json
+python -I analysis/season_stats.py 233 S10
+```
+If the database later gets the same game, the second command stops and says so; delete the merged file, or follow its message.
 
 ## Rebuild
 Needs Python 3 with `duckdb`, `pyarrow`, `pandas`, `numpy`, `scikit-learn`. Set `D` in `base.py` and `training.py` to the folder holding the Rio Parquet export, then run in order:

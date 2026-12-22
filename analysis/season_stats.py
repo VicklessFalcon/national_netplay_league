@@ -98,7 +98,8 @@ for r in rows:
         if isinstance(v, float): r[k] = r6(v)
 out = dict(season=SEASON, tag_set=TS, games=int(G.n), complete=int(G.comp), first=str(G.d0)[:10], last=str(G.d1)[:10],
            pulled=rio.state(show=False)['pulled_at'][:10], built=dt.date.today().isoformat(), innings=INN,
-           league={k: r6(v) for k, v in league.items()}, team_games=TG, rows=rows)
+           league={k: r6(v) for k, v in league.items()}, team_games=TG, rows=rows,
+           merged=[{**{k: g[k] for k in ('away', 'home', 'away_score', 'home_score')}, 'date': str(g['date'])} for g in added])
 json.dump(out, open(OUT, 'w'), separators=(',', ':'))
 print(f"{SEASON}: {G.n} games {str(G.d0)[:10]}..{str(G.d1)[:10]}, {len(rows)} character seasons, league AVG {league['AVG']:.3f} ERA {lgERA:.2f}")
 if added: print('from stat files:', ', '.join(f"{g['date']} {g['away']} {g['away_score']} at {g['home']} {g['home_score']}" for g in added))
