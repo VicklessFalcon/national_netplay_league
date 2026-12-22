@@ -1,0 +1,254 @@
+{
+  "status": "merged",
+  "format": "coded",
+  "original_game_id": "1,575,323,744",
+  "resumed_game_id": "2,511,476,551",
+  "output_game_id": "1,575,323,744",
+  "players": [
+    "VicklessFalcon",
+    "Buffcat70"
+  ],
+  "final_score": {
+    "Away": 18,
+    "Home": 8
+  },
+  "boundary": {
+    "mode": "replace_overlap",
+    "original_events": 119,
+    "resumed_events": 68,
+    "kept_original_events": 118,
+    "discarded_original_event_numbers": [
+      118
+    ],
+    "merged_events": 186,
+    "discarded_results": [
+      16
+    ],
+    "resumed_first_result": 1
+  },
+  "resumed_to_original_roster_slots": {
+    "Away": {
+      "0": 8,
+      "1": 0,
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "5": 4,
+      "6": 5,
+      "7": 6,
+      "8": 7
+    },
+    "Home": {
+      "0": 4,
+      "1": 5,
+      "2": 6,
+      "3": 7,
+      "4": 8,
+      "5": 0,
+      "6": 1,
+      "7": 2,
+      "8": 3
+    }
+  },
+  "subtracted_statistics": [
+    {
+      "roster": "Away Roster 4",
+      "group": "Defensive Stats",
+      "field": "Pitches Thrown",
+      "subtract": 1
+    },
+    {
+      "roster": "Home Roster 4",
+      "group": "Offensive Stats",
+      "field": "At Bats",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 4",
+      "group": "Defensive Stats",
+      "field": "Batters Faced",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 4",
+      "group": "Defensive Stats",
+      "field": "Outs Pitched",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 0",
+      "group": "Defensive Stats",
+      "field": "Batters Per Position",
+      "position": "3B",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 0",
+      "group": "Defensive Stats",
+      "field": "Batter Outs Per Position",
+      "position": "3B",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 1",
+      "group": "Defensive Stats",
+      "field": "Batters Per Position",
+      "position": "1B",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 1",
+      "group": "Defensive Stats",
+      "field": "Batter Outs Per Position",
+      "position": "1B",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 2",
+      "group": "Defensive Stats",
+      "field": "Batters Per Position",
+      "position": "C",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 2",
+      "group": "Defensive Stats",
+      "field": "Batter Outs Per Position",
+      "position": "C",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 3",
+      "group": "Defensive Stats",
+      "field": "Batters Per Position",
+      "position": "2B",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 3",
+      "group": "Defensive Stats",
+      "field": "Batter Outs Per Position",
+      "position": "2B",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 4",
+      "group": "Defensive Stats",
+      "field": "Batters Per Position",
+      "position": "P",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 4",
+      "group": "Defensive Stats",
+      "field": "Batter Outs Per Position",
+      "position": "P",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 5",
+      "group": "Defensive Stats",
+      "field": "Batters Per Position",
+      "position": "SS",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 5",
+      "group": "Defensive Stats",
+      "field": "Batter Outs Per Position",
+      "position": "SS",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 6",
+      "group": "Defensive Stats",
+      "field": "Batters Per Position",
+      "position": "CF",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 6",
+      "group": "Defensive Stats",
+      "field": "Batter Outs Per Position",
+      "position": "CF",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 7",
+      "group": "Defensive Stats",
+      "field": "Batters Per Position",
+      "position": "RF",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 7",
+      "group": "Defensive Stats",
+      "field": "Batter Outs Per Position",
+      "position": "RF",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 8",
+      "group": "Defensive Stats",
+      "field": "Batters Per Position",
+      "position": "LF",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 8",
+      "group": "Defensive Stats",
+      "field": "Batter Outs Per Position",
+      "position": "LF",
+      "subtract": 1
+    },
+    {
+      "roster": "Away Roster 3",
+      "group": "Defensive Stats",
+      "field": "Outs Per Position",
+      "position": "2B",
+      "subtract": 1
+    }
+  ],
+  "boundary_positions": {
+    "team": "Away",
+    "original_slots": {
+      "0": "3B",
+      "1": "1B",
+      "2": "C",
+      "3": "2B",
+      "4": "P",
+      "5": "SS",
+      "6": "CF",
+      "7": "RF",
+      "8": "LF"
+    },
+    "method": "inferred_assuming_restored_positions"
+  },
+  "independent_counter_checks": 288,
+  "summary_fields_missing_last_at_bat": [],
+  "metadata_policy": {
+    "GameID": "original ID, unless explicitly overridden",
+    "Date - Start": "original session",
+    "Date - End": "resumed session",
+    "Stamina": "latest value per character",
+    "Was Pitcher": "true if either session says true",
+    "Loaded from HUD": "0, because the combined history starts at the beginning",
+    "Average Ping and Lag Spikes": "copied from resumed session; whole-game measurements are unavailable"
+  },
+  "review_notes": [
+    "For rollback, boundary defensive positions are inferred assuming the HUD restart retained positions; full position history is not in these statfiles. Use --positions to constrain them from the HUD when available.",
+    "Network metrics are retained from the resumed session, not reconstructed for the whole game.",
+    "The output has been validated locally; website/database acceptance is outside this tool's scope."
+  ],
+  "inputs": [
+    {
+      "path": "crash.20260909T180832_VicklessFalcon-Vs-Buffcat70_1575323744.json",
+      "sha256": "c3e8e030be61afeedf3bb27b938f30055be3eddc300083d5d0c89fb5ae943705"
+    },
+    {
+      "path": "20260909T181800_VicklessFalcon-Vs-Buffcat70_2511476551.json",
+      "sha256": "6da28966518d50bbf5c227128ae707031ed7850b09044cf92c8cbc65135e6a2e"
+    }
+  ],
+  "output_sha256": "4d3498b9ab0de0e7e9ef8f1a7bc01e6c1e68cd662a6906973f2c8597d08097b0"
+}
