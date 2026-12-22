@@ -23,7 +23,7 @@ Champions: Season 7 has its own playoff mode; for other seasons the final is the
 python merge/merge_rio.py crash.json resumed.json -o data/merged_games/S10/<name>.json --report merge/reports/<name>.json
 python -I analysis/season_stats.py 233 S10
 ```
-If the database later gets the same game, the second command stops and says so; delete the merged file, or follow its message.
+If a player picked the wrong colour, add `"CountAs"` to the merged file (see the top of `analysis/stat_files.py`). If the database later gets the same game, the second command stops and says so; delete the merged file, or follow its message.
 
 ## Rebuild
 Needs Python 3 with `duckdb`, `pyarrow`, `pandas`, `numpy`, `scikit-learn`. Set `D` in `base.py` and `training.py` to the folder holding the Rio Parquet export, then run in order:

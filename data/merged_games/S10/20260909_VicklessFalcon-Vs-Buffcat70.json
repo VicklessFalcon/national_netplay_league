@@ -1,4 +1,9 @@
 {
+  "CountAs": {
+    "Away": {
+      "Magikoopa(G)": "Magikoopa(B)"
+    }
+  },
   "GameID": "1,575,323,744",
   "Date - Start": "1788994404",
   "Date - End": "1788995880",

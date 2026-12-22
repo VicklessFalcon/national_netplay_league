@@ -4,9 +4,10 @@
 # Put each file in data/merged_games/<season>/ (e.g. data/merged_games/S10/). season_stats.py picks them up.
 # Check a file first:  python -I analysis/stat_files.py 233 path/to/file.json
 #
-# Two keys can be added at the top of a file by hand:
+# Three keys can be added at the top of a file by hand:
 #   "Replaces": [database game ids]   drop these database games (e.g. the crashed part, if it was uploaded)
 #   "DifferentFrom": [database game ids]   these are other games with the same matchup around the same day
+#   "CountAs": {"Away": {"Magikoopa(G)": "Magikoopa(B)"}}   the player picked the wrong colour; count it as the other one
 import sys, json, glob, os, datetime as dt
 import pandas as pd
 
@@ -52,10 +53,12 @@ def read(path, n, users, chars):
     score = [num(d['Away Score']), num(d['Home Score'])]
     ident = {(t, r): gid * 100 - (t * 9 + r) for t in (0, 1) for r in range(9)}
 
+    count_as = [d.get('CountAs', {}).get(side, {}) for side in ('Away', 'Home')]; used = set()
     box = []
     for c in d['Character Game Stats'].values():
         t, r = num(c['Team']), num(c['RosterID']); D, O = c['Defensive Stats'], c['Offensive Stats']
-        name = chars.get(c['CharID'])
+        name = chars.get(c['CharID']); swap = count_as[t]
+        if name in swap: used.add((t, name)); name = chars.get(swap[name])
         if name is None: bad.append(f"unknown character {c['CharID']!r}")
         outs = dict.fromkeys(POS, 0)
         for part in D['Outs Per Position']:
@@ -63,6 +66,7 @@ def read(path, n, users, chars):
         box.append(dict(cgs_id=ident[t, r], game_id=gid, team_id=t, roster_loc=r, char=name, user=who[t], lefty_bat=c['Batting Hand'] in (1, 'Left'),
                         **{k: num(D[v]) for k, v in BOX_DEF.items()}, **{k: num(O[v]) for k, v in BOX_OFF.items()},
                         **{f'outs_at_{p.lower()}': v for p, v in outs.items()}))
+    bad += [f'CountAs names {x!r}, who is not on that team' for t in (0, 1) for x in count_as[t] if (t, x) not in used]
     if sorted((b['team_id'], b['roster_loc']) for b in box) != sorted(ident): bad.append('the box score does not have 9 characters on each team')
 
     ev, run, prev = [], [], None
