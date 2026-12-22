@@ -4,14 +4,17 @@
 # within a game, the same character on one team is numbered by batting order (Char-1 bats first, Char-2 second).
 # Matches Alex's sheet: ERA per 7 innings (NNL games are 7), dives = fielding action 2 (dive or slide),
 # wall jumps = action 3, both from every game's play log (cut-off logs included).
-import sys, json, datetime as dt
+# Games from Rio stat files in data/merged_games/<season>/ (e.g. merged crashed games) are added to the database games; see stat_files.py.
+import sys, os, json, datetime as dt
 sys.path.insert(0, '/mnt/project-files/rio_clean'); import rio
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import stat_files
 TS = int(sys.argv[1]) if len(sys.argv) > 1 else 233
 SEASON = sys.argv[2] if len(sys.argv) > 2 else 'S10'
 OUT = sys.argv[3] if len(sys.argv) > 3 else 'data/stats.json'
 INN = 7  # innings per NNL game, for ERA and K per game
 
 q, sql = rio.q, rio.con.sql
+added = stat_files.add(rio, TS, stat_files.season_files(SEASON))
 sql(f"""create or replace temp table g as select * from games where tag_set_id={TS} and innings_played>0""")
 sql("""create or replace temp table b as select *, case when char='Bowser' and not lefty_bat then 'Bowser R' else char end ch
  from box where game_id in (select game_id from g)""")
@@ -98,4 +101,5 @@ out = dict(season=SEASON, tag_set=TS, games=int(G.n), complete=int(G.comp), firs
            league={k: r6(v) for k, v in league.items()}, team_games=TG, rows=rows)
 json.dump(out, open(OUT, 'w'), separators=(',', ':'))
 print(f"{SEASON}: {G.n} games {str(G.d0)[:10]}..{str(G.d1)[:10]}, {len(rows)} character seasons, league AVG {league['AVG']:.3f} ERA {lgERA:.2f}")
+if added: print('from stat files:', ', '.join(f"{g['date']} {g['away']} {g['away_score']} at {g['home']} {g['home_score']}" for g in added))
 print('wins', int(A.w.sum()), 'losses', int(A.l.sum()))

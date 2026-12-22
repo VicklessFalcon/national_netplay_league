@@ -4,6 +4,7 @@ League recap for the National Netplay League, a Mario Superstar Baseball netplay
 
 - `index.html`: the recap page (standings, run value, clutch, approach, star swings, pitching, characters, greatest seasons and awards, stadiums, rivalries, fielding, season trends, training, player reports). Open it through a web server or GitHub Pages; it loads `data/data.json`.
 - `stats.html`: Season 10 stats page (league leaders and a sortable table of every character season, Alex's spreadsheet columns). Loads `data/stats.json`, built by `analysis/season_stats.py` (`python -I analysis/season_stats.py 233 S10`, reads the clean Rio layer).
+- `data/merged_games/<season>/`: Rio stat files (`.json`) for games the database doesn't have, such as a crashed game merged into one file. `season_stats.py` adds them to that season's stats page through `analysis/stat_files.py`, which refuses a file whose box score, play log and score don't agree, or that the database may already have. Check a file first with `python -I analysis/stat_files.py 233 file.json`. The recap page (`data.json`) doesn't include them yet.
 - `data/data.json`: everything the recap page shows, built by the analysis scripts.
 - `analysis/`: Python scripts that build the data from a Project Rio database Parquet export.
 
