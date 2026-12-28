@@ -230,6 +230,17 @@ def after_terminal_state(game, event):
     return (inning, half, game["Away Score"], game["Home Score"], 0, 0, outs)
 
 
+def after_pitch_state(event):
+    """State after a logged pitch that did not end the at-bat."""
+    balls, strikes = event["Balls"], event["Strikes"]
+    pitch = event["Pitch"]
+    if pitch["Type of Swing"] in (0, "None") and "Contact" not in pitch and not pitch["In Strikezone"]:
+        balls += 1
+    elif strikes < 2:   # a taken strike, a miss or a foul; a two-strike foul leaves the count alone
+        strikes += 1
+    return tuple(event[k] for k in ("Inning", "Half Inning", "Away Score", "Home Score")) + (balls, strikes, event["Outs"])
+
+
 def find_boundary(before, after, maps, resume_event=None):
     target = state_signature(after["Events"][0], maps)
     matches = [i for i, event in enumerate(before["Events"]) if state_signature(event) == target]
@@ -268,6 +279,16 @@ def find_boundary(before, after, maps, resume_event=None):
         require(sorted(expected_runners) == sorted(actual_runners),
                 "The scores match, but the surviving base runners do not.")
         return len(before["Events"]), "append_after_completed_at_bat"
+    if ab_code(last["Result of AB"]) == 0 and last.get("Pitch") and state == after_pitch_state(last):
+        batting = start["Half Inning"]
+        people = [last[f"{role} Roster Loc"] == maps[team][start[f"{role} Roster Loc"]]
+                  for role, team in (("Batter", batting), ("Pitcher", 1 - batting), ("Catcher", 1 - batting))]
+        require(all(people), "The count matches, but the batter, pitcher or catcher does not.")
+        held = sorted((last[k]["Runner Roster Loc"], last[k]["Runner Result Base"]) for k in RUNNERS[1:] if k in last)
+        now = sorted((maps[batting][start[k]["Runner Roster Loc"]], start[k]["Runner Initial Base"])
+                     for k in RUNNERS[1:] if k in start)
+        require(held == now, "The count matches, but the base runners do not.")
+        return len(before["Events"]), "append_during_at_bat"
     raise MergeError("Could not establish a unique overlap or a clean continuation. No merged file was written.")
 
 
@@ -475,6 +496,43 @@ def validate_counters(game, finished=False):
     return sum(len(fields) for fields in checks.values()) * 18 + 18, short
 
 
+def drop_unlogged_pitch(before):
+    """Remove a pitch that was in progress at the crash from the crash summary.
+
+    Rio counts a pitch when it is thrown but logs it when the play ends, so a crash during a play
+    leaves the summary one pitch ahead of the log. The restart replays that pitch.
+    Returns (game, corrections, warning); the game is unchanged when there is no such pitch.
+    """
+    logged = count_events(before["Events"])
+    ahead = [(key, roster(before, *key)["Defensive Stats"]["Pitches Thrown"] - groups["Defensive Stats"]["Pitches Thrown"])
+             for key, groups in logged.items()]
+    ahead = [(key, n) for key, n in ahead if n]
+    if len(ahead) != 1 or ahead[0][1] != 1:
+        return before, [], None         # validate_counters accepts or reports it
+    (team, slot), _ = ahead[0]
+    game, corrections = copy.deepcopy(before), []
+    label = roster_key(team, slot)
+    pitcher = roster(game, team, slot)
+    subtract(pitcher, "Defensive Stats", "Pitches Thrown", 1, corrections, label)
+    star = pitcher["Defensive Stats"]["Star Pitches Thrown"] - logged[team, slot]["Defensive Stats"]["Star Pitches Thrown"]
+    require(star in (0, 1), "The crash summary has star pitches the play log does not.")
+    subtract(pitcher, "Defensive Stats", "Star Pitches Thrown", star, corrections, label)
+    # At-bat totals must match the log, which shows that the play's result had not been counted yet.
+    completed = sum(ab_code(e["Result of AB"]) != 0 for e in before["Events"] if e["Half Inning"] == 1 - team)
+    entries = [(roster_key(team, s), roster(game, team, s)) for s in range(9)]
+    require(sum(e["Defensive Stats"]["Batters Faced"] for _, e in entries) == completed,
+            "The crash summary counted part of a play that the log does not have.")
+    # Fielding outs are credited during the play. They can only be told apart when no out was logged before it.
+    if any(e["Num Outs During Play"] for e in before["Events"] if e["Half Inning"] == 1 - team):
+        return game, corrections, ("The crash happened during a play. If that play had already credited a fielder with an out "
+                                   "or a big play, it is still counted; the files cannot show it.")
+    for name, entry in entries:
+        subtract(entry, "Defensive Stats", "Big Plays", entry["Defensive Stats"]["Big Plays"], corrections, name)
+        for pos, n in position_map(entry["Defensive Stats"]["Outs Per Position"]).items():
+            subtract_position(entry, "Outs Per Position", pos, n, corrections, name)
+    return game, corrections, None
+
+
 def merge_games(before, after, *, positions=None, game_id=None, resume_event=None):
     """Return (Rio JSON object, audit JSON object). Does not modify either input."""
     validate_game(before)
@@ -512,6 +570,7 @@ def merge_games(before, after, *, positions=None, game_id=None, resume_event=Non
             old, new = roster(before, team, original), roster(after, team, slot)
             for field in IDENTITY:
                 require(old[field] == new[field], f"{SIDES[team]} {old['CharID']!r} differs in {field}.")
+    before, unlogged, warning = drop_unlogged_pitch(before)
     validate_counters(before)
     validate_counters(after, finished=True)
     boundary, mode = find_boundary(before, after, maps, resume_event)
@@ -561,6 +620,7 @@ def merge_games(before, after, *, positions=None, game_id=None, resume_event=Non
                      "discarded_results": [e["Result of AB"] for e in before["Events"][boundary:]],
                      "resumed_first_result": after["Events"][0]["Result of AB"]},
         "resumed_to_original_roster_slots": {SIDES[t]: maps[t] for t in range(2)},
+        "unlogged_pitch_at_crash": unlogged,
         "subtracted_statistics": corrections, "boundary_positions": position_info,
         "independent_counter_checks": count,
         "summary_fields_missing_last_at_bat": short,
@@ -573,7 +633,7 @@ def merge_games(before, after, *, positions=None, game_id=None, resume_event=Non
             "For rollback, boundary defensive positions are inferred assuming the HUD restart retained positions; full position history is not in these statfiles. Use --positions to constrain them from the HUD when available.",
             "Network metrics are retained from the resumed session, not reconstructed for the whole game.",
             "The output has been validated locally; website/database acceptance is outside this tool's scope.",
-        ],
+        ] + ([warning] if warning else []),
     }
     return result, report
 
@@ -645,6 +705,8 @@ def main(argv=None):
         print(f"Replaced {len(before['Events']) - report['boundary']['kept_original_events']} overlapping original event(s).")
         print(f"Statfile: {output.resolve()}")
         print(f"Review report: {report_path.resolve()}")
+        if report["unlogged_pitch_at_crash"]:
+            print("The crash came during a pitch Rio had not logged; it was removed, since the restart replays it.")
         if report["summary_fields_missing_last_at_bat"]:
             print("Rio left the last at-bat out of the box score; it is kept as Rio wrote it (see the report).")
         if report["boundary_positions"]:

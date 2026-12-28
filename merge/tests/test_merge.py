@@ -16,7 +16,8 @@ def load(pattern):
 
 
 CODED = load("crash.2*"), load("2026*")
-DECODED = load("crash.decode*"), load("decoded*")
+DECODED = load("crash.decode.20260909*"), load("decoded.20260909*")
+CEZARITO = load("crash.decode.20260930*"), load("decoded.20260930*")   # crashed during the third pitch, duplicates on one team
 
 
 def recast(game, team, old, new):
@@ -140,6 +141,46 @@ class RealCrash(unittest.TestCase):
         pair[0]["GameID"] = "NOT HEX"
         with self.assertRaisesRegex(m.MergeError, "GameID"):
             m.merge_games(*pair)
+
+
+class CrashDuringAPitch(unittest.TestCase):
+    def test_real_game(self):
+        full, report = m.merge_games(*CEZARITO)
+        self.assertEqual((full["Away Score"], full["Home Score"], len(full["Events"])), (2, 11, 155))
+        self.assertEqual(report["boundary"]["mode"], "append_during_at_bat")
+        # the pitch in progress and the out it had credited at third base are gone; the two logged pitches count
+        third = [m.position_map(g["Character Game Stats"]["Home Roster 2"]["Defensive Stats"]["Outs Per Position"]).get("3B", 0)
+                 for g in (CEZARITO[1], full)]
+        self.assertEqual(third[0], third[1])
+        boo = [g["Character Game Stats"]["Home Roster 0"]["Defensive Stats"]["Pitches Thrown"] for g in (CEZARITO[1], full)]
+        self.assertEqual(boo[1] - boo[0], 2)
+
+    def test_every_pitch(self):
+        """Cut the real game after each pitch, with one more pitch counted but not logged. Right or refused, never wrong."""
+        full, _ = m.merge_games(*CODED)
+        full = recast(recast(full, 0, 35, 14), 1, 24, 25)
+        merged, refused = 0, Counter()
+        for cut in range(1, len(full["Events"])):
+            before, after = split(full, cut, (cut % 9, (cut * 2) % 9))
+            e = full["Events"][cut]
+            for f, n in (("Pitches Thrown", 1), ("Star Pitches Thrown", int(bool(e["Pitch"]["Star Pitch"])))):
+                m.roster(before, 1 - e["Half Inning"], e["Pitcher Roster Loc"])["Defensive Stats"][f] += n
+            for slot in range(9):
+                for team in range(2):       # split() leaves these out of the first part; the tool needs them there
+                    a, b = (m.roster(g, team, s)["Defensive Stats"] for g, s in ((before, slot), (after, (slot - (cut * (team + 1)) % 9) % 9)))
+                    faced = sum(m.ab_code(x["Result of AB"]) != 0 and x["Half Inning"] == 1 - team and x["Pitcher Roster Loc"] == slot
+                                for x in full["Events"][:cut])
+                    a["Batters Faced"] += faced
+                    b["Batters Faced"] -= faced
+            try:
+                got, _ = m.merge_games(before, after)
+            except m.MergeError as error:
+                refused[str(error)[:90]] += 1
+                continue
+            merged += 1
+            self.assertEqual(got, full, f"cut at {cut}")
+        print(f"\ncrashes during a pitch: {merged} merged exactly, refused {dict(refused)}")
+        self.assertGreaterEqual(merged, 120)
 
 
 class SimulatedCrash(unittest.TestCase):

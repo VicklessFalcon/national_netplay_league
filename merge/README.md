@@ -87,6 +87,12 @@ Run the regression suite from the tool's folder:
 python -m unittest discover -s tests -v
 ```
 
-The tests cover the real crash in both representations, every pair of characters turned into duplicates, a missing last at-bat, 2.3 game IDs, and a simulated crash after every at-bat of the real game with duplicates on both teams (72 of 74 merge back exactly; the other 2 are refused).
+The tests cover the real crash in both representations, every pair of characters turned into duplicates, a missing last at-bat, 2.3 game IDs, and a simulated crash after every at-bat of the real game with duplicates on both teams (72 of 74 merge back exactly; the other 2 are refused). They also cover a second real crash, described below, and a simulated crash during every pitch (181 of 185 merge back exactly; the other 4 are refused).
+
+## A crash during a pitch
+
+In Buffcat70 at Cezarito (2–11), the game crashed during its third pitch and restarted on that same pitch. Rio had already counted the pitch, and an out for the third baseman, in the crash file's box score, but had not logged the play. The merger removes what that unfinished pitch added, keeps the two logged pitches, and appends the restart's 153 events. The report lists each removal under `unlogged_pitch_at_crash`.
+
+If an earlier play in the crash file already recorded an out, the files can't show whether the unfinished play credited a fielder. The merger then leaves the fielding outs alone and says so in the report.
 
 The original implementation was informed by Project Rio's exact 2.2.0 release, commit `24154dd7b362fb215e1f8756e70a2821d4073825`: [stat tracker](https://github.com/ProjectRio/ProjectRio/blob/24154dd7b362fb215e1f8756e70a2821d4073825/Source/Core/Core/MSB_StatTracker.cpp), [tracker types and counters](https://github.com/ProjectRio/ProjectRio/blob/24154dd7b362fb215e1f8756e70a2821d4073825/Source/Core/Core/MSB_StatTracker.h), and [HUD state loader](https://github.com/ProjectRio/ProjectRio/blob/24154dd7b362fb215e1f8756e70a2821d4073825/Source/Core/Core/MSB_HUDStateLoader.cpp). This tool is independent Python code and does not require that source checkout or the local Pyrio package.
