@@ -1,0 +1,35 @@
+{
+  "status": "header restored",
+  "players": [
+    "RedBonesFan",
+    "MattGree"
+  ],
+  "changed": {
+    "Away Score": {
+      "was": 0,
+      "now": 5
+    },
+    "Home Score": {
+      "was": 0,
+      "now": 4
+    },
+    "Innings Selected": {
+      "was": 0,
+      "now": 7
+    },
+    "Innings Played": {
+      "was": 0,
+      "now": 9
+    }
+  },
+  "events": 228,
+  "outs": {
+    "Away": 27,
+    "Home": 27
+  },
+  "notes": [
+    "Box score, play log, GameID and Quitter Team are exactly as Rio wrote them.",
+    "Innings Selected is not in the play log; 7 was assumed."
+  ],
+  "output_sha256": "2f40e4f1dd9429cf056e0bdd877f9b475f66e20ff7ffed70f0009a9cc08fcaa0"
+}

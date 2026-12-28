@@ -23,6 +23,8 @@ Champions: Season 7 has its own playoff mode; for other seasons the final is the
 python merge/merge_rio.py crash.json resumed.json -o data/merged_games/S10/<name>.json --report merge/reports/<name>.json
 python -I analysis/season_stats.py 233 S10
 ```
+A finished game that Rio saved as a `quit` file with a 0-0 score needs only its header filled in: use `python merge/fix_header.py quit.json -o <same paths>` for the first command.
+
 If a player picked the wrong colour, add `"CountAs"` to the merged file (see the top of `analysis/stat_files.py`). If the database later gets the same game, the second command stops and says so; delete the merged file, or follow its message.
 
 ## Rebuild
