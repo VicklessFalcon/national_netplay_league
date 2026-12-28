@@ -260,7 +260,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radiu
 <footer class="foot">
   <details><summary>Methods and notes</summary>
   <ul>
-    <li>Source: Project Rio database copy pulled December 7 2026. Official NNL tags: Season 4, 5, 6, 7, 7 Playoffs, 8, 9 and 10. Training tags are excluded. Three empty Season 4 games (zero innings) are dropped.</li>
+    <li>Source: Project Rio database copy pulled December 27 2026. Official NNL tags: Season 4, 5, 6, 7, 7 Playoffs, 8, 9 and 10. Training tags are excluded. Three empty Season 4 games (zero innings) are dropped.</li>
     <li>Box-score stats (AVG, OPS, ERA, WHIP, records) use every game. Play-by-play and pitch-level stats (RE24, xRuns, WPA, approach, star swings, fielding) use games whose logs are complete from first pitch to final score.</li>
     <li>Most Season 4 games were played on Rio 1.9.6, where the logs point batter, pitcher and fielder at the wrong team. They are remapped to the right player by roster slot; per-player hits in the logs then match the box scores in 99.6% of player-games.</li>
     <li>Win probability: a logistic model on the score margin adjusted by expected runs from the base-out state, scaled by time left, fitted on NNL games. Outs above expected: gradient-boosted model, five-fold out of sample, AUC <span id="auc"></span>.</li>

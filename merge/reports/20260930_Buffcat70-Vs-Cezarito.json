@@ -1,0 +1,97 @@
+{
+  "status": "merged",
+  "format": "decoded",
+  "original_game_id": "4,038,779,460",
+  "resumed_game_id": "446,856,312",
+  "output_game_id": "4,038,779,460",
+  "players": [
+    "Buffcat70",
+    "Cezarito"
+  ],
+  "final_score": {
+    "Away": 2,
+    "Home": 11
+  },
+  "boundary": {
+    "mode": "append_during_at_bat",
+    "original_events": 2,
+    "resumed_events": 153,
+    "kept_original_events": 2,
+    "discarded_original_event_numbers": [],
+    "merged_events": 155,
+    "discarded_results": [],
+    "resumed_first_result": "None"
+  },
+  "resumed_to_original_roster_slots": {
+    "Away": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8
+    },
+    "Home": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8
+    }
+  },
+  "unlogged_pitch_at_crash": [
+    {
+      "roster": "Home Roster 0",
+      "group": "Defensive Stats",
+      "field": "Pitches Thrown",
+      "subtract": 1
+    },
+    {
+      "roster": "Home Roster 2",
+      "group": "Defensive Stats",
+      "field": "Outs Per Position",
+      "position": "3B",
+      "subtract": 1
+    }
+  ],
+  "subtracted_statistics": [],
+  "boundary_positions": null,
+  "independent_counter_checks": 288,
+  "summary_fields_missing_last_at_bat": [
+    "Away Roster 6/Offensive Stats/Strikeouts",
+    "Home Roster 0/Defensive Stats/Outs Pitched",
+    "Home Roster 0/Defensive Stats/Strikeouts"
+  ],
+  "metadata_policy": {
+    "GameID": "original ID, unless explicitly overridden",
+    "Date - Start": "original session",
+    "Date - End": "resumed session",
+    "Stamina": "latest value per character",
+    "Was Pitcher": "true if either session says true",
+    "Loaded from HUD": "0, because the combined history starts at the beginning",
+    "Average Ping and Lag Spikes": "copied from resumed session; whole-game measurements are unavailable"
+  },
+  "review_notes": [
+    "For rollback, boundary defensive positions are inferred assuming the HUD restart retained positions; full position history is not in these statfiles. Use --positions to constrain them from the HUD when available.",
+    "Network metrics are retained from the resumed session, not reconstructed for the whole game.",
+    "The output has been validated locally; website/database acceptance is outside this tool's scope."
+  ],
+  "inputs": [
+    {
+      "path": "/home/user/national_netplay_league/merge/tests/fixtures/crash.decode.20260930T214432_Buffcat70-Vs-Cezarito_4038779460.json",
+      "sha256": "252ddd0cfc3845d0fbe74383d18b4b2b496f6b2f78fd9079f10ad514d14aaa02"
+    },
+    {
+      "path": "/home/user/national_netplay_league/merge/tests/fixtures/decoded.20260930T220425_Buffcat70-Vs-Cezarito_446856312.json",
+      "sha256": "176e7e2cfedc23c88c9f45195c1661b97fc00db7a059ba0f746eca12bfdfdf4a"
+    }
+  ],
+  "output_sha256": "69aaefc45d5d096903627202f1675e51236a6a131ce8e7a6f83709a2d3e9e24c"
+}
